@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFOP アドベンチャー | 3x3ルービックキューブ教室</title>
+<meta name="description" content="小学生向けCFOP法（クロス・F2L・OLL・PLL）インタラクティブ学習教材">
+<style>
+:root{
+  --bg:#7dd3fc; --bg2:#bae6fd; --card:#ffffff; --ink:#1e293b; --muted:#64748b;
+  --yellow:#facc15; --red:#ef4444; --orange:#f97316; --green:#22c55e; --blue:#3b82f6;
+  --pink:#ec4899; --purple:#8b5cf6; --radius:20px; --shadow:0 10px 24px rgba(2,32,71,.18);
+  --btn-shadow:0 4px 0 rgba(2,32,71,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important; transition-duration:.001s !important}
+}
+body{margin:0;overflow-x:hidden;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,var(--bg),var(--bg2) 55%,#e0f2fe);color:var(--ink);min-height:100vh}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  box-shadow:0 2px 10px rgba(2,32,71,.15)}
+.header-in{max-width:1080px;margin:0 auto;padding:.55rem .9rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:900;font-size:1.15rem}
+.logo-badge{width:34px;height:34px;border-radius:9px;background:conic-gradient(var(--red) 0 25%,var(--yellow) 0 50%,var(--green) 0 75%,var(--blue) 0);
+  border:3px solid #1e293b;box-shadow:2px 2px 0 #1e293b}
+nav.main-nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-left:auto}
+nav.main-nav button{border:3px solid #1e293b;background:#fff;border-radius:999px;padding:.42rem .85rem;
+  font-weight:800;font-size:.92rem;cursor:pointer;box-shadow:0 3px 0 #1e293b;min-height:44px}
+nav.main-nav button:hover{transform:translateY(-1px)}
+nav.main-nav button.active{background:var(--yellow)}
+nav.main-nav button:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+main{max-width:1080px;margin:0 auto;padding:1rem .9rem 4rem}
+.view{display:none}
+.view.active{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,#fde68a,#fbcfe8 55%,#bfdbfe);border:4px solid #1e293b;border-radius:28px;
+  padding:1.6rem 1.3rem;text-align:center;box-shadow:var(--shadow)}
+.hero h1{margin:.2rem 0 .5rem;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:.02em}
+.hero p{margin:.3rem auto;max-width:640px;font-size:1.05rem;line-height:1.7;font-weight:600;overflow-wrap:anywhere}
+.hero .mascot{font-size:2.4rem}
+.tag{display:inline-block;background:#fff;border:3px solid #1e293b;border-radius:999px;padding:.15rem .8rem;font-weight:900;margin:.15rem}
+.card{background:var(--card);border:3px solid #1e293b;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.15rem;margin:1rem 0}
+.card h2{margin:.1rem 0 .6rem;font-size:1.45rem}
+.card h3{margin:.9rem 0 .4rem}
+.card p,.card li{line-height:1.75;font-size:1.02rem;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.progress-wrap{background:#e2e8f0;border:3px solid #1e293b;border-radius:999px;height:26px;overflow:hidden}
+.progress-bar{height:100%;width:0%;background:repeating-linear-gradient(45deg,var(--green),var(--green) 14px,#16a34a 14px,#16a34a 28px);transition:width .5s ease}
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1rem 0}
+.stage-card{background:#fff;border:4px solid #1e293b;border-radius:24px;padding:1rem;box-shadow:var(--shadow);text-align:left}
+.stage-card .num{font-weight:900;font-size:.85rem;letter-spacing:.12em}
+.stage-card h3{margin:.25rem 0;font-size:1.4rem}
+.stage-card p{margin:.3rem 0 .8rem;line-height:1.6}
+.stage-card.s1{border-top:12px solid var(--red)} .stage-card.s2{border-top:12px solid var(--orange)}
+.stage-card.s3{border-top:12px solid var(--yellow)} .stage-card.s4{border-top:12px solid var(--green)}
+.badge{display:inline-block;border-radius:999px;padding:.15rem .7rem;font-weight:900;font-size:.85rem;border:2px solid #1e293b;background:#fef9c3}
+.badge.done{background:#bbf7d0}
+.btn{border:3px solid #1e293b;border-radius:14px;background:#fff;color:var(--ink);font-weight:900;font-size:1rem;
+  padding:.55rem 1rem;cursor:pointer;box-shadow:var(--btn-shadow);min-height:48px;min-width:48px}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(2,32,71,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--yellow)} .btn.pink{background:#fbcfe8} .btn.blue{background:#bfdbfe}
+.btn.green{background:#bbf7d0} .btn.purple{background:#ddd6fe}
+.btn.big{font-size:1.1rem;padding:.7rem 1.4rem}
+.kbd-hint{font-size:.85rem;color:var(--muted)}
+ol.lesson-steps{margin:.4rem 0;padding-left:1.4rem}
+ol.lesson-steps li{margin:.55rem 0}
+.callout{background:#fef9c3;border:3px dashed #a16207;border-radius:16px;padding:.8rem 1rem;margin:.8rem 0}
+.callout.bluebox{background:#dbeafe;border-color:#1d4ed8}
+.mini-grid{display:grid;grid-template-columns:repeat(3,34px);gap:4px;justify-content:center;margin:.5rem 0}
+.mini-grid i{width:34px;height:34px;border-radius:9px;border:3px solid #1e293b;background:#e2e8f0;display:block}
+.mini-grid i.y{background:var(--yellow)} .mini-grid i.w{background:#fff}
+.pattern-row{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;text-align:center;font-weight:800}
+.face-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.face-cell{border:3px solid #1e293b;border-radius:16px;padding:.7rem;text-align:center;background:#f8fafc}
+.face-cell .swatch{width:52px;height:52px;margin:0 auto .4rem;border-radius:12px;border:3px solid #1e293b}
+.face-cell b{font-size:1.5rem}
+code.alg-token{display:inline-block;background:#1e293b;color:#fff;border-radius:9px;padding:.1rem .5rem;font-weight:900;font-family:ui-monospace,Consolas,monospace;margin:.1rem}
+.player{background:#fff;border:4px solid #1e293b;border-radius:24px;box-shadow:var(--shadow);padding:1rem;margin:1rem 0}
+.player-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.player h3{margin:.2rem 0}
+.cube-box{display:flex;justify-content:center;padding:.5rem 0 .2rem}
+.cube-box svg{width:min(340px,86vw);height:auto}
+.case-row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+.case-row button{border:3px solid #1e293b;background:#fff;border-radius:999px;padding:.4rem .9rem;font-weight:900;cursor:pointer;min-height:44px;box-shadow:0 3px 0 #1e293b}
+.case-row button.sel{background:var(--yellow)}
+.tokens{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;min-height:44px;align-items:center;margin:.4rem 0}
+.tok{border:3px solid #1e293b;background:#f1f5f9;border-radius:10px;padding:.28rem .6rem;font-weight:900;font-family:ui-monospace,Consolas,monospace;font-size:1.05rem}
+.tok.done{background:#bbf7d0} .tok.next{background:var(--yellow);box-shadow:0 0 0 3px #fff,0 0 0 6px #1e293b}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.5rem 0}
+.face-btns{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;max-width:520px;margin:.4rem auto}
+.face-btns button{border:3px solid #1e293b;border-radius:12px;background:#e0f2fe;font-weight:900;font-size:1rem;padding:.5rem 0;cursor:pointer;min-height:48px;font-family:ui-monospace,Consolas,monospace}
+.face-btns button:hover{background:#bae6fd}
+.status{min-height:1.6em;text-align:center;font-weight:900;font-size:1.05rem}
+.status.good{color:#15803d}
+.quiz-q{background:#f8fafc;border:3px solid #1e293b;border-radius:16px;padding:.9rem;margin:.8rem 0}
+.quiz-q p.q{font-weight:900;font-size:1.08rem;margin:.2rem 0 .6rem}
+.opts{display:grid;gap:.5rem}
+.opts button{text-align:left;border:3px solid #1e293b;background:#fff;border-radius:12px;padding:.6rem .9rem;font-weight:700;font-size:1rem;cursor:pointer;min-height:48px}
+.opts button:hover:not(:disabled){background:#fef9c3}
+.opts button.right{background:#bbf7d0} .opts button.wrong{background:#fecaca}
+.feedback{min-height:1.5em;font-weight:800;margin-top:.4rem}
+.feedback.ok{color:#15803d} .feedback.ng{color:#b91c1c}
+.score-line{font-weight:900;font-size:1.1rem}
+.confetti-plane{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}
+.confetti-bit{position:absolute;width:12px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+footer.site{text-align:center;padding:1.2rem;color:#075985;font-weight:700}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:680px){
+  .two-col{grid-template-columns:1fr}
+  .face-btns{grid-template-columns:repeat(4,1fr)}
+  nav.main-nav{margin-left:0}
+  .header-in{justify-content:center}
+}
+@media (max-width:560px){
+  main{padding:.7rem .6rem 3rem}
+  .header-in{padding:.45rem .6rem;gap:.45rem}
+  .logo{font-size:1rem}
+  .logo-badge{width:28px;height:28px}
+  nav.main-nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:.2rem;scrollbar-width:none}
+  nav.main-nav::-webkit-scrollbar{display:none}
+  nav.main-nav button{flex:0 0 auto;white-space:nowrap;font-size:.88rem;padding:.5rem .75rem;min-height:44px}
+  .hero{padding:1.1rem .8rem;border-radius:22px}
+  .hero h1{font-size:1.55rem}
+  .hero p{font-size:.98rem}
+  .card{padding:.9rem .85rem;border-radius:16px}
+  .card h2{font-size:1.25rem}
+  .card p,.card li{font-size:1rem;line-height:1.65}
+  .player{padding:.8rem .7rem;border-radius:18px}
+  .cube-box svg{width:min(320px,88vw)}
+  .controls{gap:.45rem}
+  .controls .btn{flex:1 1 42%;min-height:52px;padding:.6rem .5rem}
+  .controls .btn.primary[data-act="next"]{order:-1;flex-basis:100%}
+  .case-row button{min-height:48px;padding:.55rem .8rem}
+  .face-btns{gap:.45rem}
+  .face-btns button{min-height:52px;font-size:1.05rem}
+  .btn.big{width:100%}
+  .stage-grid{grid-template-columns:1fr}
+  .face-table{grid-template-columns:repeat(2,1fr)}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.6rem -0.2rem;padding:0 .2rem}
+  .tbl-wrap table.tbl{margin:0;min-width:430px}
+  .kbd-hint{display:none}
+  .tok{font-size:1rem;padding:.35rem .55rem}
+  .status{font-size:1rem}
+  .score-line{font-size:1rem;overflow-wrap:anywhere}
+}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.compare .col{border:3px solid #1e293b;border-radius:16px;padding:.8rem}
+.compare .col.good{background:#f0fdf4} .compare .col.plain{background:#f8fafc}
+@media (max-width:680px){.compare{grid-template-columns:1fr}}
+table.tbl{width:100%;border-collapse:collapse;margin:.6rem 0}
+table.tbl th,table.tbl td{border:3px solid #1e293b;padding:.5rem .6rem;text-align:left}
+table.tbl th{background:#fef9c3}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <div class="logo"><span class="logo-badge" aria-hidden="true"></span> CFOP アドベンチャー</div>
+    <nav class="main-nav" aria-label="メインメニュー">
+      <button type="button" data-nav="home" class="active">HOME</button>
+      <button type="button" data-nav="notation">記号入門</button>
+      <button type="button" data-nav="cross">STAGE 1 クロス</button>
+      <button type="button" data-nav="f2l">STAGE 2 F2L</button>
+      <button type="button" data-nav="oll">STAGE 3 OLL</button>
+      <button type="button" data-nav="pll">STAGE 4 PLL</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view active" id="view-home" aria-label="ホーム">
+  <div class="hero">
+    <div class="mascot" aria-hidden="true">🧭🏝️🧩</div>
+    <h1>楽しく冒険しながら<br>キューブマスターを目指そう！</h1>
+    <p>CFOP法は、キューブを速くそろえるための「4つのステージ」です。1ステージずつ、実際にキューブを動かしながら覚えていきましょう。</p>
+    <p><span class="tag">C：クロス</span><span class="tag">F：F2L</span><span class="tag">O：OLL</span><span class="tag">P：PLL</span></p>
+  </div>
+
+  <div class="card">
+    <h2>CFOPって何？</h2>
+    <p>LBL法（1段ずつそろえる方法）はとても覚えやすいですが、キューブが大きく崩れてしまうので、1回転ごとに「どこが崩れたか」を確認する必要があります。CFOP法は、<b>小さなかたまり（ペア）</b>を先に作ってから入れるので、途中で壊れにくく、速くそろえられます。</p>
+    <div class="compare">
+      <div class="col plain"><h3>LBL法</h3><p>1段ずつ、順番にそろえる方法です。覚えることは少ないけれど、手順が長くなりがちです。</p></div>
+      <div class="col good"><h3>CFOP法</h3><p>クロス、ペア、黄色の面、最後の並べ替え、と<strong>かたまりで進む</strong>方法です。この教材で1つずつ覚えます。</p></div>
+    </div>
+    <p class="muted">※ この教材では、白い面を下にして持つ約束にします。黄色い面が上になります。</p>
+  </div>
+
+  <div class="card">
+    <h2>ぼうけんの進み具合</h2>
+    <div class="progress-wrap" role="progressbar" aria-label="全体の進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="home-progressbar"><div class="progress-bar" id="home-progress"></div></div>
+    <p id="home-progress-text" class="score-line">まだ始めていません。最初のステージから出発しよう！</p>
+  </div>
+
+  <div class="stage-grid" id="home-stage-cards"></div>
+
+  <div class="card">
+    <h2>遊び方</h2>
+    <ol class="lesson-steps">
+      <li>各ステージの説明を読んで、キューブを1手ずつ進めたり戻したりしよう。</li>
+      <li>「自動再生」ボタンで、手順が自動で動くところも見られるよ。</li>
+      <li>各ステージの最後に、やさしいクイズがあります。まちがえても大丈夫、何度でも挑戦できます。</li>
+      <li>進捗はこのブラウザに保存されます。次に開いたときも続きから始められます。</li>
+    </ol>
+    <button type="button" class="btn primary big" data-goto="notation">まず記号の読み方を見てみる →</button>
+  </div>
+</section>
+
+<!-- ============ NOTATION ============ -->
+<section class="view" id="view-notation" aria-label="記号入門">
+  <div class="card">
+    <h2>回転記号の読み方</h2>
+    <p>キューブの回転は、<b>面の名前の文字</b>で表します。キューブを白い面が下、青い面が前になるように持ってください。</p>
+    <div class="face-table">
+      <div class="face-cell"><div class="swatch" style="background:#facc15"></div><b>U</b><br>上の面（黄色のセンター）<br><span class="muted">Up アップ</span></div>
+      <div class="face-cell"><div class="swatch" style="background:#fff"></div><b>D</b><br>下の面（白のセンター）<br><span class="muted">Down ダウン</span></div>
+      <div class="face-cell"><div class="swatch" style="background:#3b82f6"></div><b>F</b><br>前の面（青のセンター）<br><span class="muted">Front フロント</span></div>
+      <div class="face-cell"><div class="swatch" style="background:#22c55e"></div><b>B</b><br>後ろの面（緑のセンター）<br><span class="muted">Back バック</span></div>
+      <div class="face-cell"><div class="swatch" style="background:#ef4444"></div><b>R</b><br>右の面（赤のセンター）<br><span class="muted">Right ライト</span></div>
+      <div class="face-cell"><div class="swatch" style="background:#f97316"></div><b>L</b><br>左の面（オレンジのセンター）<br><span class="muted">Left レフト</span></div>
+    </div>
+    <h3>「時計回り」「逆回り」「2回」</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>書き方</th><th>意味</th><th>たとえ</th></tr>
+      <tr><td><code class="alg-token">R</code></td><td>右の面を時計回りに1かい回す</td><td>右側面を「見て」時計の針の方向へ</td></tr>
+      <tr><td><code class="alg-token">R'</code></td><td>右の面を逆回りに1かい回す</td><td>Rの反対方向。プライムは「逆」を表します</td></tr>
+      <tr><td><code class="alg-token">R2</code></td><td>右の面を2かい回す（180度）</td><td>どちらの方向でも同じ場所に来ます</td></tr>
+    </table></div>
+    <div class="callout"><b>コツ：</b>「時計回り」は、その面を見たときの向きです。たとえば R は右側を見て時計回り、U は上を見て（キューブを上から見て）時計回りです。実際に自分のキューブで1手ずつ試してみましょう。</div>
+    <p>また、M は真ん中の列、E は真ん中の段、S は真ん中のスライスを表します。真ん中の列 M は L と同じ向きに回します（左側面を時計回りに見た方向）。この教材の後半で出てきます。</p>
+    <button type="button" class="btn primary big" data-goto="cross">STAGE 1 クロスへ進む →</button>
+  </div>
+</section>
+
+<!-- ============ STAGE 1 CROSS ============ -->
+<section class="view" id="view-cross" aria-label="ステージ1 クロス">
+  <div class="card">
+    <span class="badge" data-stage-badge="cross">STAGE 1</span>
+    <h2>クロス：白い十字を作ろう</h2>
+    <p>CFOPの最初のステージは、<b>白い面に十字（クロス）</b>を作ることです。白い面を下にしてキューブを持ち、白いセンターから十字が伸びる形にします。</p>
+    <ol class="lesson-steps">
+      <li><b>目標を確認する。</b>下の白い面の中心から、前・後ろ・右・左へ白いエッジが伸びて十字になれば完成です。</li>
+      <li><b>白いエッジを4つ探す。</b>白いエッジピースは「白＋もう1色」のピースです。まず全部見つけましょう。</li>
+      <li><b>エッジの色とセンターの色を合わせる。</b>たとえば「白と赤のエッジ」は、赤いセンターの列に入れます。白い十字の腕がセンターと色が合っていれば正解です。</li>
+      <li><b>下の面をなるべく回さない。</b>すでに正しく入った白エッジを崩してしまうと大変です。上の面（黄色側）を回して、エッジを下に「落とす」イメージで入れます。</li>
+    </ol>
+    <div class="callout bluebox"><b>図のかわりにキューブで確認：</b>下のプレイヤーで「R2」のケースと「B2」のケースを試してみてください。白いエッジが上の面に見えたら、その面を2回回すと下に入ります。</div>
+  </div>
+
+  <div class="player" id="player-cross" tabindex="0" aria-label="クロスの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
+
+  <div class="card">
+    <h3>クロスを上手に作るコツ</h3>
+    <ul>
+      <li>まず「白と赤」「白と青」など、<b>エッジのもう1色がセンターと合う場所</b>を考えます。</li>
+      <li>エッジが上の面にあるときは、白いステッカーが上を向いているものを狙うと入れやすいです。</li>
+      <li>1つのエッジを入れるとき、他のエッジまで崩さないように、回す面を選びます。</li>
+    </ul>
+    <p>立方体の名人技は「クロスを作るときに、下の白い面を2手3手で回してしまう」ことですが、まずは白い面を回さずに4つ入れる練習から始めましょう。</p>
+  </div>
+
+  <div class="card">
+    <h2>確認クイズ：クロス</h2>
+    <div class="quiz" id="quiz-cross"></div>
+    <p class="score-line" id="score-cross" aria-live="polite"></p>
+    <button type="button" class="btn green big" data-complete="cross" disabled>ステージ1をクリアする！</button>
+  </div>
+  <button type="button" class="btn primary big" data-goto="f2l">次のステージへ →</button>
+</section>
+
+<!-- ============ STAGE 2 F2L ============ -->
+<section class="view" id="view-f2l" aria-label="ステージ2 F2L">
+  <div class="card">
+    <span class="badge" data-stage-badge="f2l">STAGE 2</span>
+    <h2>F2L：最初の2段を「ペア」でそろえよう</h2>
+    <p>F2L は「First Two Layers」、「最初の2段」という意味です。コーナーとエッジを<b>ペア（セット）</b>にして、スロットに入れるのがCFOPの速さの秘密です。</p>
+    <ol class="lesson-steps">
+      <li><b>ペアの作り方を知る。</b>白い面が下のとき、F2Lのペアは「白を含むコーナー」と「そのコーナーの色のうち白でない2色へのエッジ」です。たとえば右前（赤と青のセンター側）のスロットなら、白・赤・青のコーナーと、赤・青のエッジがペアになります。</li>
+      <li><b>ペアを上の面で作る。</b>コーナーとエッジを上の面でくっつけて「小さなかたまり」にします。</li>
+      <li><b>スロットの真上にペアを置く。</b>スロットとは、ペアが入るべき空き場所（下2段のくぼみ）のことです。</li>
+      <li><b>ペアを入れる。</b>下のプレイヤーの手順のように、数手でペアがまっすぐ下に落ちます。</li>
+    </ol>
+    <div class="callout"><b>下のデモで試そう：</b>右前スロットのペアが上の面にできています。手順 <code class="alg-token">F</code><code class="alg-token">R'</code><code class="alg-token">F'</code><code class="alg-token">R</code> を1手ずつ進めると、ペアがスロットに入ります。途中で下2段がどう動くかよく見てください。</div>
+  </div>
+
+  <div class="player" id="player-f2l" tabindex="0" aria-label="F2Lの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
+
+  <div class="card">
+    <h3>F2Lの基本の流れ</h3>
+    <table class="tbl">
+      <tr><th>ステップ</th><th>やること</th></tr>
+      <tr><td>1. 探す</td><td>入れたいスロットのコーナー（白いコーナー）を上の面で探す</td></tr>
+      <tr><td>2. ペアにする</td><td>コーナーとエッジを上の面でくっつける（白が上を向いている形が入りやすい）</td></tr>
+      <tr><td>3. 置く</td><td>ペアをスロットの真上に運ぶ</td></tr>
+      <tr><td>4. 入れる</td><td>数手でペアを下に落とす</td></tr>
+    </table>
+    <p>スロットは全部で4つあります。クロスの次は、空いているスロットを1つずつ埋めていきます。本当は47種類ものパターンがありますが、まずはこの「ペアを上に作って入れる」流れを体で覚えましょう。</p>
+  </div>
+
+  <div class="card">
+    <h2>確認クイズ：F2L</h2>
+    <div class="quiz" id="quiz-f2l"></div>
+    <p class="score-line" id="score-f2l" aria-live="polite"></p>
+    <button type="button" class="btn green big" data-complete="f2l" disabled>ステージ2をクリアする！</button>
+  </div>
+  <button type="button" class="btn primary big" data-goto="oll">次のステージへ →</button>
+</section>
+
+<!-- ============ STAGE 3 OLL ============ -->
+<section class="view" id="view-oll" aria-label="ステージ3 OLL">
+  <div class="card">
+    <span class="badge" data-stage-badge="oll">STAGE 3</span>
+    <h2>OLL：上の面を全部黄色にしよう</h2>
+    <p>OLL は「Orientation of Last Layer」、「最後の面の向きそろえ」という意味です。目標は、<b>上の面を全部黄色</b>にすることです。下2段（白と側面）はそのままに保つのが大切です。</p>
+    <ol class="lesson-steps">
+      <li><b>まず黄色い十字を作る。</b>手順 <code class="alg-token">F</code><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code><code class="alg-token">F'</code> を使うと、エッジの向きが1つずつそろっていきます。</li>
+      <li><b>コーナーの向きをそろえる。</b>十字ができたら、コーナーの黄色ステッカーを上に向ける手順（Sune 系）を使います。</li>
+    </ol>
+    <h3>黄色い十字のパターン</h3>
+    <div class="pattern-row">
+      <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i></div>ドット（中心だけ）<br><span class="muted">手順を2回＋途中でU2</span></div>
+      <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div>ライン（横2つ）<br><span class="muted">1回で十字</span></div>
+      <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i><i></i></div>十字（完成）</div>
+    </div>
+    <div class="callout"><b>プレイヤーで試そう：</b>「ドット」「ライン」「Sune」「Anti-Sune」の4つのケースを切り替えられます。ドットは、手順を2回行い、途中で U2（上を180度）をはさむと十字になります。ラインは、手順を1回で十字になります。Sune 系は、十字がそろった状態からコーナーの黄色をそろえる手順です。</div>
+    <p>本当のOLLには57種類のパターンがありますが、この教材では「十字を作る手順」と「Suneでコーナーをそろえる手順」の2つを中心に覚えます。この2つを組み合わせると、上の面を黄色にできます。</p>
+  </div>
+
+  <div class="player" id="player-oll" tabindex="0" aria-label="OLLの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
+
+  <div class="card">
+    <h2>確認クイズ：OLL</h2>
+    <div class="quiz" id="quiz-oll"></div>
+    <p class="score-line" id="score-oll" aria-live="polite"></p>
+    <button type="button" class="btn green big" data-complete="oll" disabled>ステージ3をクリアする！</button>
+  </div>
+  <button type="button" class="btn primary big" data-goto="pll">次のステージへ →</button>
+</section>
+
+<!-- ============ STAGE 4 PLL ============ -->
+<section class="view" id="view-pll" aria-label="ステージ4 PLL">
+  <div class="card">
+    <span class="badge" data-stage-badge="pll">STAGE 4</span>
+    <h2>PLL：側面の色をそろえてゴール！</h2>
+    <p>PLL は「Permutation of Last Layer」、「最後の面の並べ替え」という意味です。上の面はもう全部黄色です。最後は、<b>側面の色をそろえる</b>だけです。</p>
+    <ol class="lesson-steps">
+      <li><b>まずコーナーの位置をそろえる。</b>コーナーが正しい場所に入ると、側面の色が2つずつそろって見えます。</li>
+      <li><b>次にエッジの位置をそろえる。</b>エッジだけをぐるっと入れ替える手順を使うと、最後の色ずれが直ります。</li>
+      <li><b>U（上の面）を回して、完成形に合わせる。</b>手順のあとに上の面を少し回すだけで、全部そろうことがあります。</li>
+    </ol>
+    <div class="callout"><b>プレイヤーで試そう：</b>「エッジサイクル」「Z」「H」「Aa」の4つのケースがあります。どれも、上の面が全部黄色の状態から始まります。手順を進めると側面の色がそろっていきます。</div>
+    <p>本当のPLLには21種類のパターンがありますが、この教材では代表的な4つを紹介します。まずは「コーナー→エッジ」の順番と、手順を1手ずつ追う感覚をつかみましょう。</p>
+  </div>
+
+  <div class="player" id="player-pll" tabindex="0" aria-label="PLLの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
+
+  <div class="card">
+    <h2>確認クイズ：PLL</h2>
+    <div class="quiz" id="quiz-pll"></div>
+    <p class="score-line" id="score-pll" aria-live="polite"></p>
+    <button type="button" class="btn green big" data-complete="pll" disabled>ステージ4をクリアする！</button>
+  </div>
+  <button type="button" class="btn primary big" data-goto="home">HOMEに戻る →</button>
+</section>
+</main>
+
+<footer class="site">CFOP アドベンチャー ／ 白い面を下にして、黄い面が上になるように持ちましょう。</footer>
+<div class="confetti-plane" id="confetti-plane" aria-hidden="true"></div>
+
+<script>
+'use strict';
+/* ================= Cube engine =================
+   Coordinates: x right, y up, z front. A sticker is (position, normal) -> color name.
+   Scheme (a real cube orientation): U yellow, D white, F blue, B green, R red, L orange.
+   Solved state = white down / yellow up packing used by the lessons.           */
+const DIRS = {U:[0,1,0], D:[0,-1,0], F:[0,0,1], B:[0,0,-1], R:[1,0,0], L:[-1,0,0]};
+const FACE_COLOR = {U:'yellow', D:'white', F:'blue', B:'green', R:'red', L:'orange'};
+const COLOR_HEX = {yellow:'#facc15', white:'#f8fafc', blue:'#3b82f6', green:'#22c55e', red:'#ef4444', orange:'#f97316'};
+const COMP = {L:0,R:0,M:0, U:1,D:1,E:1, F:2,B:2,S:2};
+const VAL  = {L:-1,R:1,M:0, U:1,D:-1,E:0, F:1,B:-1,S:0};
+function rot1(face, p){
+  const x=p[0], y=p[1], z=p[2];
+  switch(face){
+    case 'R': return [x, z, -y];
+    case 'L': return [x, -z, y];
+    case 'M': return [x, -z, y];
+    case 'U': return [-z, y, x];
+    case 'D': return [z, y, -x];
+    case 'E': return [z, y, -x];
+    case 'F': return [y, -x, z];
+    case 'S': return [y, -x, z];
+    case 'B': return [-y, x, z];
+  }
+  throw new Error('unknown face ' + face);
+}
+function rotN(face, p, n){
+  let r=p;
+  for(let i=0;i<((n%4)+4)%4;i++) r=rot1(face, r);
+  return r;
+}
+function inLayer(face, p){ return p[COMP[face]] === VAL[face]; }
+function keyOf(pos, nrm){ return pos[0]+','+pos[1]+','+pos[2]+'|'+nrm[0]+','+nrm[1]+','+nrm[2]; }
+function solvedState(){
+  const m = new Map();
+  for(const x of [-1,0,1]) for(const y of [-1,0,1]) for(const z of [-1,0,1]){
+    const pos=[x,y,z];
+    for(const f of ['U','D','F','B','R','L']){
+      if(pos[COMP[f]] === VAL[f]) m.set(keyOf(pos, DIRS[f]), FACE_COLOR[f]);
+    }
+  }
+  return m;
+}
+function parseToken(tok){
+  const face = tok[0];
+  const suf = tok.slice(1);
+  const times = suf === '' ? 1 : suf === "'" ? 3 : suf === '2' ? 2 : null;
+  if(times === null || !(face in COMP)) throw new Error('bad token ' + tok);
+  return {face, times};
+}
+function applyToken(state, tok){
+  const {face, times} = parseToken(tok);
+  const next = new Map();
+  for(const [k, color] of state){
+    const bar = k.indexOf('|');
+    const pos = k.slice(0, bar).split(',').map(Number);
+    const nrm = k.slice(bar+1).split(',').map(Number);
+    if(inLayer(face, pos)){
+      next.set(keyOf(rotN(face,pos,times), rotN(face,nrm,times)), color);
+    } else {
+      next.set(k, color);
+    }
+  }
+  return next;
+}
+function applyAlg(state, alg){
+  let s = state;
+  for(const t of alg.split(/\s+/).filter(Boolean)) s = applyToken(s, t);
+  return s;
+}
+function invertAlg(alg){
+  const toks = alg.split(/\s+/).filter(Boolean);
+  const inv = toks.reverse().map(t => {
+    const f=t[0], s=t.slice(1);
+    return f + (s === '' ? "'" : s === "'" ? '' : '2');
+  });
+  return inv.join(' ');
+}
+function isSolved(state){
+  for(const [k, color] of state){
+    const nrm = k.slice(k.indexOf('|')+1).split(',').map(Number);
+    const face = Object.keys(DIRS).find(f => DIRS[f][0]===nrm[0] && DIRS[f][1]===nrm[1] && DIRS[f][2]===nrm[2]);
+    if(color !== FACE_COLOR[face]) return false;
+  }
+  return true;
+}
+function lowerIntact(state){
+  const solved = solvedState();
+  for(const [k, color] of state){
+    const pos = k.slice(0, k.indexOf('|')).split(',').map(Number);
+    if(pos[1] < 1 && solved.get(k) !== color) return false;
+  }
+  return true;
+}
+function topEdgesYellow(state){
+  const spots = [[0,1,1],[-1,1,0],[1,1,0],[0,1,-1]];
+  return spots.every(p => state.get(keyOf(p,[0,1,0])) === 'yellow');
+}
+function goalMet(state, goal){
+  if(goal === 'oll') return topEdgesYellow(state) && lowerIntact(state);
+  return isSolved(state);
+}
+
+/* ================= Cube renderer (isometric SVG: U, F, R faces) ================= */
+function proj(p){
+  const x=p[0], y=p[1], z=p[2];
+  return [150 + (x - z) * 37, 162 + (x + z) * 21 - y * 37];
+}
+function ptStr(p){ const q = proj(p); return q[0].toFixed(1)+','+q[1].toFixed(1); }
+function renderCubeSVG(state){
+  let out = '';
+  const half = 0.44;
+  for(const [k, color] of state){
+    const bar = k.indexOf('|');
+    const pos = k.slice(0,bar).split(',').map(Number);
+    const nrm = k.slice(bar+1).split(',').map(Number);
+    const isU = nrm[0]===0 && nrm[1]===1 && nrm[2]===0;
+    const isF = nrm[0]===0 && nrm[1]===0 && nrm[2]===1;
+    const isR = nrm[0]===1 && nrm[1]===0 && nrm[2]===0;
+    if(!isU && !isF && !isR) continue;
+    const c = [pos[0]+nrm[0], pos[1]+nrm[1], pos[2]+nrm[2]];
+    const axes = [0,1,2].filter(a => nrm[a] === 0);
+    const a1 = axes[0], a2 = axes[1];
+    const corners = [];
+    for(const s1 of [-1,1]) for(const s2 of [-1,1]){
+      const p = c.slice(); p[a1] += s1*half; p[a2] += s2*half;
+      corners.push(p);
+    }
+    // order corners around the square: (-,-) (+,-)? projected order must be a loop.
+    const ordered = [corners[0], corners[2], corners[3], corners[1]];
+    const points = ordered.map(ptStr).join(' ');
+    out += '<polygon points="'+points+'" fill="'+COLOR_HEX[color]+'" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  return '<svg viewBox="0 0 300 300" role="img" aria-label="キューブの絵。上の黄色い面、前、右側が見えます。">' + out + '</svg>';
+}
+
+/* ================= Confetti ================= */
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burstConfetti(){
+  if(REDUCED) return;
+  const plane = document.getElementById('confetti-plane');
+  const colors = ['#ef4444','#facc15','#22c55e','#3b82f6','#ec4899','#f97316'];
+  for(let i=0;i<60;i++){
+    const bit = document.createElement('div');
+    bit.className = 'confetti-bit';
+    bit.style.left = (Math.random()*100)+'vw';
+    bit.style.top = '-20px';
+    bit.style.background = colors[i % colors.length];
+    bit.style.animationDuration = (1.6 + Math.random()*1.6)+'s';
+    bit.style.animationDelay = (Math.random()*0.4)+'s';
+    plane.appendChild(bit);
+    setTimeout(() => bit.remove(), 4200);
+  }
+}
+
+/* ================= Practice player ================= */
+const FACE_BUTTONS = ['R',"R'",'U',"U'",'F',"F'",'L',"L'",'B',"B'",'D',"D'"];
+function initPlayer(el, config){
+  // config: {title, cases:[{id,label,scramble,solution,goal,note}], defaultCase}
+  let caseIdx = 0;
+  const solved = solvedState();
+  let startState = null, state = null, history = [], applied = 0, playing = null, celebrated = false;
+
+  el.innerHTML =
+    '<div class="player-head"><h3>🧩 ' + config.title + '</h3></div>' +
+    '<div class="case-row" role="group" aria-label="ケース選択"></div>' +
+    '<p class="case-note muted" style="margin:.2rem 0"></p>' +
+    '<div class="cube-box"></div>' +
+    '<div class="tokens" aria-label="手順"></div>' +
+    '<div class="status" role="status"></div>' +
+    '<div class="controls">' +
+      '<button type="button" class="btn" data-act="reset">最初から</button>' +
+      '<button type="button" class="btn blue" data-act="back">← もどる</button>' +
+      '<button type="button" class="btn primary" data-act="next">つぎへ →</button>' +
+      '<button type="button" class="btn purple" data-act="play">▶ 自動再生</button>' +
+      '<button type="button" class="btn pink" data-act="all">ぜんぶ見せる</button>' +
+    '</div>' +
+    '<div class="controls">' +
+      '<button type="button" class="btn" data-act="scramble">🎲 スクランブル</button>' +
+      '<button type="button" class="btn green" data-act="check">完成したかチェック</button>' +
+    '</div>' +
+    '<p style="text-align:center;font-weight:800;margin:.6rem 0 .2rem">自由に回してみよう</p>' +
+    '<div class="face-btns" role="group" aria-label="面を回すボタン"></div>' +
+    '<p class="kbd-hint" style="text-align:center">キーボード：この枠を選んで ← → キーでも進めたり戻したりできます。（スマホでは「つぎへ」ボタンを使ってね）</p>';
+
+  const caseRow = el.querySelector('.case-row');
+  const noteEl = el.querySelector('.case-note');
+  const cubeBox = el.querySelector('.cube-box');
+  const tokBox = el.querySelector('.tokens');
+  const statusEl = el.querySelector('.status');
+  const faceBtns = el.querySelector('.face-btns');
+  const btnNext = el.querySelector('[data-act="next"]');
+  const btnBack = el.querySelector('[data-act="back"]');
+  const btnPlay = el.querySelector('[data-act="play"]');
+
+  config.cases.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = c.label;
+    if(i === 0) b.classList.add('sel');
+    b.addEventListener('click', () => selectCase(i));
+    caseRow.appendChild(b);
+  });
+  FACE_BUTTONS.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = t;
+    b.setAttribute('aria-label', t + ' を回す');
+    b.addEventListener('click', () => manualMove(t));
+    faceBtns.appendChild(b);
+  });
+
+  function curCase(){ return config.cases[caseIdx]; }
+  function selectCase(i){
+    stopPlay();
+    caseIdx = i;
+    caseRow.querySelectorAll('button').forEach((b,j) => b.classList.toggle('sel', j===i));
+    const c = curCase();
+    noteEl.textContent = c.note || '';
+    startState = applyAlg(solvedState(), c.scramble);
+    resetToStart();
+  }
+  function resetToStart(){
+    state = new Map(startState);
+    history = [];
+    applied = 0;
+    celebrated = false;
+    setStatus('「つぎへ」で1手ずつ進めよう。');
+    draw();
+  }
+  function draw(){
+    cubeBox.innerHTML = renderCubeSVG(state);
+    const toks = curCase().solution.split(/\s+/).filter(Boolean);
+    tokBox.innerHTML = '';
+    toks.forEach((t, i) => {
+      const s = document.createElement('span');
+      s.className = 'tok' + (i < applied ? ' done' : i === applied ? ' next' : '');
+      s.textContent = t;
+      tokBox.appendChild(s);
+    });
+    btnNext.disabled = applied >= toks.length;
+    btnBack.disabled = history.length === 0;
+  }
+  function setStatus(msg, good){
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('good', !!good);
+  }
+  function checkGoal(announce){
+    if(goalMet(state, curCase().goal)){
+      if(!celebrated){ celebrated = true; setStatus('🎉 できた！このケースは完成です。', true); burstConfetti(); }
+      return true;
+    }
+    if(announce) setStatus('まだ完成していません。手順を見ながら進めてみよう。');
+    return false;
+  }
+  function pushState(){
+    history.push(new Map(state));
+  }
+  function nextStep(){
+    const toks = curCase().solution.split(/\s+/).filter(Boolean);
+    if(applied >= toks.length) return;
+    pushState();
+    state = applyToken(state, toks[applied]);
+    applied++;
+    checkGoal(false);
+    if(!goalMet(state, curCase().goal) && applied >= toks.length)
+      setStatus('手順の終わりです。「最初から」でもう一度挑戦しよう。');
+    draw();
+  }
+  function backStep(){
+    if(history.length === 0) return;
+    state = history.pop();
+    if(applied > 0) applied--;
+    celebrated = goalMet(state, curCase().goal) ? true : celebrated;
+    if(!goalMet(state, curCase().goal)) celebrated = false;
+    setStatus('1手もどしました。');
+    draw();
+  }
+  function manualMove(t){
+    stopPlay();
+    pushState();
+    state = applyToken(state, t);
+    applied = 0;
+    checkGoal(false);
+    setStatus(t + ' を回しました。手順を進めるときは「最初から」がおすすめです。');
+    draw();
+  }
+  function scramble(){
+    stopPlay();
+    const moves = ['R','R2','U','U2','F','F2','L','L2','B','B2','D','D2'];
+    pushState();
+    for(let i=0;i<12;i++) state = applyToken(state, moves[Math.floor(Math.random()*moves.length)]);
+    applied = 0;
+    setStatus('スクランブルしました！自由に回して元に戻せるか試そう。');
+    draw();
+  }
+  function stopPlay(){
+    if(playing !== null){ clearInterval(playing); playing = null; btnPlay.textContent = '▶ 自動再生'; }
+  }
+  function togglePlay(){
+    if(playing !== null){ stopPlay(); return; }
+    const toks = curCase().solution.split(/\s+/).filter(Boolean);
+    if(applied >= toks.length){ resetToStart(); }
+    btnPlay.textContent = '■ 止める';
+    playing = setInterval(() => {
+      nextStep();
+      if(applied >= toks.length || goalMet(state, curCase().goal)){ stopPlay(); }
+    }, REDUCED ? 350 : 800);
+  }
+  el.querySelector('[data-act="reset"]').addEventListener('click', () => { stopPlay(); resetToStart(); });
+  el.querySelector('[data-act="back"]').addEventListener('click', backStep);
+  btnNext.addEventListener('click', nextStep);
+  btnPlay.addEventListener('click', togglePlay);
+  el.querySelector('[data-act="all"]').addEventListener('click', () => {
+    stopPlay();
+    const toks = curCase().solution.split(/\s+/).filter(Boolean);
+    while(applied < toks.length) nextStep();
+    checkGoal(true);
+  });
+  el.querySelector('[data-act="scramble"]').addEventListener('click', scramble);
+  el.querySelector('[data-act="check"]').addEventListener('click', () => checkGoal(true));
+  el.addEventListener('keydown', (e) => {
+    if(e.target.closest('button')) return;
+    if(e.key === 'ArrowRight'){ e.preventDefault(); nextStep(); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); backStep(); }
+  });
+  selectCase(0);
+}
+
+const CROSS_ALG = "F R U R' U' F'";
+const SUNE = "R U R' U R U2 R'";
+const ANTISUNE = "R' U' R U' R' U2 R";
+const BEGINNER_U = "R U' R U R U R U' R' U' R2";
+const Z_PERM = "R2 U2 R U2 R2 U2 R2 U2 R U2 R2";
+const H_PERM = "M2 U M2 U2 M2 U M2";
+const AA_PERM = "R' F R' B2 R F' R' B2 R2";
+
+initPlayer(document.getElementById('player-cross'), {
+  title: 'クロス練習',
+  cases: [
+    {id:'r2', label:'ケースA：右の白エッジ', scramble:'R2', solution:'R2', goal:'solve',
+     note:'白と赤のエッジが右上の面（UR）に、白が上を向いて見えます。R2（右を2回）で下に入ります。もう一度押すと元に戻ります。'},
+    {id:'b2', label:'ケースB：後ろの白エッジ', scramble:'B2', solution:'B2', goal:'solve',
+     note:'白と緑のエッジが後ろの上（UB）に来ています。B2（後ろを2回）で正しい場所に入ります。'}
+  ]
+});
+initPlayer(document.getElementById('player-f2l'), {
+  title: 'F2L練習',
+  cases: [
+    {id:'fr', label:'右前スロットのペア', scramble:"R' F R F'", solution:"F R' F' R", goal:'solve',
+     note:'右前スロットのペア（白・赤・青のコーナーと赤・青のエッジ）が上の面にあります。F R\' F\' R でペアがそのまま下に入ります。'}
+  ]
+});
+initPlayer(document.getElementById('player-oll'), {
+  title: 'OLL練習',
+  cases: [
+    {id:'dot', label:'ドット（中心だけ）', scramble: CROSS_ALG+' '+CROSS_ALG+' U '+CROSS_ALG, solution: CROSS_ALG+' U2 '+CROSS_ALG+' '+CROSS_ALG, goal:'oll',
+     note:'黄色エッジが1つも上を向いていません（ドット）。黄色コーナーは1つだけ上を向いていますが、十字を作る手順はエッジの向きをそろえるものなので関係ありません。手順を最後まで進めると十字になります。ドットは「手順を2回＋途中でU2」で十字になるよ。途中で上の面がどう変わるか見てみよう。'},
+    {id:'line', label:'ライン（横2つ）', scramble: CROSS_ALG+' '+CROSS_ALG, solution: CROSS_ALG, goal:'oll',
+     note:'黄色エッジが左右に2つそろったラインです。手順を1回行うと十字になります。'},
+    {id:'sune', label:'Sune（スーネ）', scramble: invertAlg(SUNE), solution: SUNE, goal:'oll',
+     note:'黄色い十字はそろっていますが、コーナーの黄色がまだそろっていません。Sune を行うとそろいます。'},
+    {id:'antisune', label:'Anti-Sune', scramble: invertAlg(ANTISUNE), solution: ANTISUNE, goal:'oll',
+     note:'こちらも十字は完成しています。Anti-Sune（Suneの逆の仲間）でコーナーをそろえます。'}
+  ]
+});
+initPlayer(document.getElementById('player-pll'), {
+  title: 'PLL練習',
+  cases: [
+    {id:'edge-cycle', label:'エッジサイクル', scramble: BEGINNER_U, solution: invertAlg(BEGINNER_U), goal:'solve',
+     note:'上の面は全部黄色です。エッジだけがぐるっと入れ替わっています。手順を進めると側面がそろいます。'},
+    {id:'z', label:'Zパーム', scramble: invertAlg(Z_PERM), solution: Z_PERM, goal:'solve',
+     note:'向かい合うエッジ同士が入れ替わった形（Zパーム）です。'},
+    {id:'h', label:'Hパーム', scramble: invertAlg(H_PERM), solution: H_PERM, goal:'solve',
+     note:'両側のエッジを入れ替える形（Hパーム）です。M（真ん中の列）も使います。'},
+    {id:'aa', label:'Aaパーム', scramble: invertAlg(AA_PERM), solution: AA_PERM, goal:'solve',
+     note:'コーナーが入れ替わった形（Aaパーム）です。コーナーをそろえてからエッジを整える練習になります。'}
+  ]
+});
+
+/* ================= Progress (localStorage) ================= */
+const LS_KEY = 'cfopKidsProgressV1';
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){ /* storage unavailable */ }
+  return {done:{}, quiz:{}};
+}
+function saveProgress(p){ try{ localStorage.setItem(LS_KEY, JSON.stringify(p)); }catch(e){} }
+let progress = loadProgress();
+const STAGES = [
+  {id:'cross', num:'STAGE 1', name:'クロス', en:'Cross', desc:'白い十字を作る、CFOPの第一歩。', view:'cross'},
+  {id:'f2l', num:'STAGE 2', name:'F2L', en:'First Two Layers', desc:'コーナーとエッジをペアにして入れる速さのコツ。', view:'f2l'},
+  {id:'oll', num:'STAGE 3', name:'OLL', en:'Orientation of Last Layer', desc:'上の面を全部黄色にする黄色十字とコーナーそろえ。', view:'oll'},
+  {id:'pll', num:'STAGE 4', name:'PLL', en:'Permutation of Last Layer', desc:'側面の色をそろえる最後の仕上げ。', view:'pll'}
+];
+function doneCount(){ return STAGES.filter(s => progress.done[s.id]).length; }
+function renderHome(){
+  const wrap = document.getElementById('home-stage-cards');
+  wrap.innerHTML = '';
+  STAGES.forEach((s, i) => {
+    const card = document.createElement('article');
+    card.className = 'stage-card s' + (i+1);
+    const done = !!progress.done[s.id];
+    const q = progress.quiz[s.id];
+    card.innerHTML =
+      '<div class="num">'+s.num+' / '+s.en+'</div>' +
+      '<h3>'+s.name+'</h3><p>'+s.desc+'</p>' +
+      '<span class="badge'+(done?' done':'')+'">'+(done ? 'クリア済み！' : 'まだ')+(q ? ' ／ クイズ '+q.score+'/'+q.total+'点' : '')+'</span><br><br>' +
+      '<button type="button" class="btn primary" data-goto="'+s.view+'">挑戦する →</button>';
+    wrap.appendChild(card);
+  });
+  const n = doneCount();
+  const pct = Math.round(n / STAGES.length * 100);
+  document.getElementById('home-progress').style.width = pct + '%';
+  const pb = document.getElementById('home-progressbar');
+  pb.setAttribute('aria-valuenow', String(pct));
+  document.getElementById('home-progress-text').textContent =
+    n === 0 ? 'まだ始めていません。最初のステージから出発しよう！' :
+    n < STAGES.length ? STAGES.length + 'ステージ中 ' + n + ' ステージ完了！あと ' + (STAGES.length - n) + ' ステージだよ。' :
+    '全部のステージをクリアしました！あなたはCFOPマスターへの一歩を踏み出しました！';
+  document.querySelectorAll('[data-stage-badge]').forEach(b => {
+    const id = b.getAttribute('data-stage-badge');
+    const st = STAGES.find(s => s.id === id);
+    const q = progress.quiz[id];
+    b.textContent = st.num + (progress.done[id] ? ' ／ クリア済み！' : ' ／ まだ') + (q ? ' ／ クイズ ' + q.score + '/' + q.total : '');
+    b.classList.toggle('done', !!progress.done[id]);
+  });
+  bindNavButtons(wrap);
+}
+function markComplete(id){
+  progress.done[id] = true;
+  saveProgress(progress);
+  renderHome();
+  const stage = STAGES.find(s => s.id === id);
+  document.querySelector('[data-complete="'+id+'"]').textContent = stage.name + ' クリア！おめでとう！';
+  burstConfetti();
+}
+
+/* ================= Navigation ================= */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  document.querySelectorAll('nav.main-nav button').forEach(b => b.classList.toggle('active', b.getAttribute('data-nav') === name));
+  window.scrollTo({top:0});
+}
+function bindNavButtons(scope){
+  (scope || document).querySelectorAll('[data-goto]').forEach(b => {
+    if(b.dataset.bound) return;
+    b.dataset.bound = '1';
+    b.addEventListener('click', () => showView(b.getAttribute('data-goto')));
+  });
+}
+document.querySelectorAll('nav.main-nav button').forEach(b => {
+  b.addEventListener('click', () => showView(b.getAttribute('data-nav')));
+});
+bindNavButtons(document);
+document.querySelectorAll('[data-complete]').forEach(b => {
+  b.addEventListener('click', () => markComplete(b.getAttribute('data-complete')));
+});
+
+/* ================= Quizzes ================= */
+const QUIZZES = {
+  cross: [
+    {q:'クロスで作るのは、どの色の十字ですか？', opts:['白い十字','黄色い十字','赤い十字'], a:0,
+     ok:'そのとおり！白い面を下にして、白い十字を作ります。', ng:'惜しい！この教材では「白い十字」が目標です。もう一度見てみよう。'},
+    {q:'白いエッジを正しい場所に入れるため、大切なことは？', opts:['エッジの色と、センターの色を合わせる','大きい音を立てて回す','目をつぶって回す'], a:0,
+     ok:'正解！「白＋赤」のエッジなら赤いセンターの列に入れます。', ng:'ううん、色の合わせ方を思い出してみよう。「色とセンターを合わせる」が答えです。'},
+    {q:'白いエッジを入れるとき、気をつけることは？', opts:['下の白い面をなるべく回さない','完成したエッジを何度も崩す','キューブを投げる'], a:0,
+     ok:'そのとおり！すでにできたエッジを崩さないのがコツです。', ng:'惜しい！できあがったエッジを崩さないようにするのが大切です。'}
+  ],
+  f2l: [
+    {q:'F2Lの「ペア」とは、何と何のセットですか？', opts:['コーナーとエッジ','センターとセンター','エッジとエッジ'], a:0,
+     ok:'正解！コーナーとエッジのペアを作って入れるのがF2Lです。', ng:'惜しい！ペアは「コーナーとエッジ」のセットです。'},
+    {q:'ペアは、入れる前にどこで作りますか？', opts:['上の面','下の面','キューブの外'], a:0,
+     ok:'そのとおり！上の面でペアを作ってから、スロットに入れます。', ng:'ううん、ペアは上の面で作ってから入れます。'},
+    {q:'F2Lは、最初の何段をそろえる方法ですか？', opts:['最初の2段','最初の1段だけ','全部の面を一度に'], a:0,
+     ok:'正解！First Two Layers、最初の2段です。', ng:'惜しい！F2Lは「最初の2段」という意味でしたね。'}
+  ],
+  oll: [
+    {q:'OLLの目標は？', opts:['上の面を全部黄色にする','下の面を全部白くする','側面を全部そろえる'], a:0,
+     ok:'正解！上の面を全部黄色にするのがOLLです。', ng:'惜しい！OLLの目標は「上の面を黄色にそろえる」ことです。'},
+    {q:'黄色エッジが中心だけの「ドット」から十字を作るとき、手順は何回使いますか？', opts:['手順を2回＋途中でU2を1回','1回だけ','10回'], a:0,
+     ok:'そのとおりです。ドットは「2回＋途中でU2」、ラインは1回でしたね。', ng:'ううん、ドットは「2回＋途中でU2」使うのでした。プレイヤーでもう一度試してみよう。'},
+    {q:'十字ができてから、コーナーの黄色をそろえる手順は？', opts:['Sune 系の手順','R2 の手順','何もしない手順'], a:0,
+     ok:'正解！Suneでコーナーの向きをそろえます。', ng:'惜しい！コーナーそろえはSune系の手順でしたね。'}
+  ],
+  pll: [
+    {q:'PLLのときにそろうべきものは？', opts:['側面の色','下の面の白','センターの色'], a:0,
+     ok:'正解！PLLでは側面の色をそろえます。上の面はもう黄色です。', ng:'惜しい！PLLの仕上げは「側面の色をそろえる」ことです。'},
+    {q:'PLLで先にそろえるとやりやすいのは？', opts:['コーナーの位置','エッジの位置','何でもよい'], a:0,
+     ok:'そのとおり！コーナーをそろえてからエッジを整えます。', ng:'ううん、先にコーナーをそろえるとエッジがやりやすくなります。'},
+    {q:'エッジだけを入れ替える練習で使った手順は、どんな効果がありますか？', opts:['エッジがぐるっと入れ替わる','色が変わる','キューブが壊れる'], a:0,
+     ok:'正解！エッジサイクルの手順でぐるっと入れ替わります。', ng:'惜しい！エッジがぐるっと入れ替わるのが効果でした。もう一度プレイヤーで確認してみよう。'}
+  ]
+};
+function initQuiz(stageId){
+  const box = document.getElementById('quiz-' + stageId);
+  const scoreEl = document.getElementById('score-' + stageId);
+  const completeBtn = document.querySelector('[data-complete="'+stageId+'"]');
+  const qs = QUIZZES[stageId];
+  let answered = new Array(qs.length).fill(false);
+  let score = 0;
+  // order-aware: keep original index mapping but display options shuffled once per question
+  const order = qs.map(item => {
+    const idx = item.opts.map((_, i) => i);
+    for(let i = idx.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return idx;
+  });
+  function refreshScore(){
+    const doneN = answered.filter(Boolean).length;
+    scoreEl.textContent = doneN < qs.length
+      ? 'スコア： ' + score + ' / ' + qs.length + '（' + doneN + '/' + qs.length + '問 回答済み）'
+      : 'スコア： ' + score + ' / ' + qs.length + (score === qs.length ? '　全問正解！すごい！' : '　よくがんばりました！');
+    if(doneN === qs.length){
+      const prev = progress.quiz[stageId];
+      if(!prev || score > prev.score) progress.quiz[stageId] = {score: score, total: qs.length};
+      saveProgress(progress);
+      completeBtn.disabled = false;
+      renderHome();
+    }
+  }
+  qs.forEach((item, qi) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'quiz-q';
+    const p = document.createElement('p');
+    p.className = 'q';
+    p.textContent = 'Q' + (qi+1) + '. ' + item.q;
+    wrap.appendChild(p);
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    const fb = document.createElement('p');
+    fb.className = 'feedback';
+    fb.setAttribute('role', 'status');
+    const display = order[qi].map(oi => ({label: item.opts[oi], oi}));
+    display.forEach(({label, oi}) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        if(answered[qi]) return;
+        answered[qi] = true;
+        const correct = oi === item.a;
+        if(correct) score++;
+        opts.querySelectorAll('button').forEach((bb, j) => {
+          bb.disabled = true;
+          if(display[j].oi === item.a) bb.classList.add('right');
+          else if(bb === b) bb.classList.add('wrong');
+        });
+        fb.textContent = correct ? '〇 ' + item.ok : '△ ' + item.ng;
+        fb.className = 'feedback ' + (correct ? 'ok' : 'ng');
+        refreshScore();
+      });
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    wrap.appendChild(fb);
+    box.appendChild(wrap);
+  });
+  refreshScore();
+}
+Object.keys(QUIZZES).forEach(initQuiz);
+
+/* Restore completed-stage buttons */
+STAGES.forEach(s => {
+  if(progress.done[s.id]){
+    const quiz = QUIZZES[s.id];
+    if(progress.quiz[s.id] && progress.quiz[s.id].total === quiz.length){
+      const btn = document.querySelector('[data-complete="'+s.id+'"]');
+      if(btn){ btn.disabled = false; btn.textContent = s.name + ' クリア済み！'; }
+    }
+  }
+});
+renderHome();
+</script>
+</body>
+</html>
