@@ -325,11 +325,11 @@ table.tbl th{background:#fef9c3}
     </ol>
     <h3>黄色い十字のパターン</h3>
     <div class="pattern-row">
-      <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i></div>ドット（中心だけ）<br><span class="muted">手順を2回＋途中でU2</span></div>
+      <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i></div>ドット（中心だけ）<br><span class="muted">2種類の手順＋U2</span></div>
       <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div>ライン（横2つ）<br><span class="muted">1回で十字</span></div>
       <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i><i></i></div>十字（完成）</div>
     </div>
-    <div class="callout"><b>プレイヤーで試そう：</b>「ドット」「ライン」「Sune」「Anti-Sune」の4つのケースを切り替えられます。ドットは、手順を2回行い、途中で U2（上を180度）をはさむと十字になります。ラインは、手順を1回で十字になります。Sune 系は、十字がそろった状態からコーナーの黄色をそろえる手順です。</div>
+    <div class="callout"><b>プレイヤーで試そう：</b>「ドット」「ライン」「Sune」「Anti-Sune」の4つのケースを切り替えられます。ドットは、1つ目の手順 <code class="alg-token">F</code><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code><code class="alg-token">F'</code> のあとに U2（上を180度）をはさみ、2つ目の手順 <code class="alg-token">F</code><code class="alg-token">U</code><code class="alg-token">R</code><code class="alg-token">U'</code><code class="alg-token">R'</code><code class="alg-token">F'</code> を行うと十字になります。ラインは、1つ目の手順を1回で十字になります。Sune 系は、十字がそろった状態からコーナーの黄色をそろえる手順です。</div>
     <p>本当のOLLには57種類のパターンがありますが、この教材では「十字を作る手順」と「Suneでコーナーをそろえる手順」の2つを中心に覚えます。この2つを組み合わせると、上の面を黄色にできます。</p>
   </div>
 
@@ -472,8 +472,15 @@ function topEdgesYellow(state){
   const spots = [[0,1,1],[-1,1,0],[1,1,0],[0,1,-1]];
   return spots.every(p => state.get(keyOf(p,[0,1,0])) === 'yellow');
 }
+function topAllYellow(state){
+  for(const x of [-1,0,1]) for(const z of [-1,0,1]){
+    if(state.get(keyOf([x,1,z],[0,1,0])) !== 'yellow') return false;
+  }
+  return true;
+}
 function goalMet(state, goal){
-  if(goal === 'oll') return topEdgesYellow(state) && lowerIntact(state);
+  if(goal === 'edges') return topEdgesYellow(state) && lowerIntact(state);
+  if(goal === 'oll') return topAllYellow(state) && lowerIntact(state);
   return isSolved(state);
 }
 
@@ -702,6 +709,7 @@ function initPlayer(el, config){
 }
 
 const CROSS_ALG = "F R U R' U' F'";
+const CROSS_ALG2 = "F U R U' R' F'";
 const SUNE = "R U R' U R U2 R'";
 const ANTISUNE = "R' U' R U' R' U2 R";
 const BEGINNER_U = "R U' R U R U R U' R' U' R2";
@@ -728,9 +736,9 @@ initPlayer(document.getElementById('player-f2l'), {
 initPlayer(document.getElementById('player-oll'), {
   title: 'OLL練習',
   cases: [
-    {id:'dot', label:'ドット（中心だけ）', scramble: CROSS_ALG+' '+CROSS_ALG+' U '+CROSS_ALG, solution: CROSS_ALG+' U2 '+CROSS_ALG+' '+CROSS_ALG, goal:'oll',
-     note:'黄色エッジが1つも上を向いていません（ドット）。黄色コーナーは1つだけ上を向いていますが、十字を作る手順はエッジの向きをそろえるものなので関係ありません。手順を最後まで進めると十字になります。ドットは「手順を2回＋途中でU2」で十字になるよ。途中で上の面がどう変わるか見てみよう。'},
-    {id:'line', label:'ライン（横2つ）', scramble: CROSS_ALG+' '+CROSS_ALG, solution: CROSS_ALG, goal:'oll',
+    {id:'dot', label:'ドット（中心だけ）', scramble: CROSS_ALG+' '+CROSS_ALG+' U '+CROSS_ALG, solution: CROSS_ALG+' U2 '+CROSS_ALG2, goal:'edges',
+     note:'黄色エッジが1つも上を向いていません（ドット）。黄色コーナーは1つだけ上を向いていますが、十字を作る手順はエッジの向きをそろえるものなので関係ありません。ドットは「1つ目の手順 → U2 → 2つ目の手順」で十字になります。2つ目は U と R の順番が少し違うので、トークンを1つずつ確認してみよう。'},
+    {id:'line', label:'ライン（横2つ）', scramble: CROSS_ALG+' '+CROSS_ALG, solution: CROSS_ALG, goal:'edges',
      note:'黄色エッジが左右に2つそろったラインです。手順を1回行うと十字になります。'},
     {id:'sune', label:'Sune（スーネ）', scramble: invertAlg(SUNE), solution: SUNE, goal:'oll',
      note:'黄色い十字はそろっていますが、コーナーの黄色がまだそろっていません。Sune を行うとそろいます。'},
@@ -854,8 +862,8 @@ const QUIZZES = {
   oll: [
     {q:'OLLの目標は？', opts:['上の面を全部黄色にする','下の面を全部白くする','側面を全部そろえる'], a:0,
      ok:'正解！上の面を全部黄色にするのがOLLです。', ng:'惜しい！OLLの目標は「上の面を黄色にそろえる」ことです。'},
-    {q:'黄色エッジが中心だけの「ドット」から十字を作るとき、手順は何回使いますか？', opts:['手順を2回＋途中でU2を1回','1回だけ','10回'], a:0,
-     ok:'そのとおりです。ドットは「2回＋途中でU2」、ラインは1回でしたね。', ng:'ううん、ドットは「2回＋途中でU2」使うのでした。プレイヤーでもう一度試してみよう。'},
+    {q:'黄色エッジが中心だけの「ドット」から十字を作るとき、手順は何回使いますか？', opts:['2種類の手順を1回ずつ＋途中でU2','1回だけ','10回'], a:0,
+     ok:'そのとおりです。ドットは2種類の手順の間にU2をはさみ、ラインは1回でしたね。', ng:'ううん、ドットは2種類の手順を1回ずつ、間にU2をはさむのでした。プレイヤーでもう一度試してみよう。'},
     {q:'十字ができてから、コーナーの黄色をそろえる手順は？', opts:['Sune 系の手順','R2 の手順','何もしない手順'], a:0,
      ok:'正解！Suneでコーナーの向きをそろえます。', ng:'惜しい！コーナーそろえはSune系の手順でしたね。'}
   ],
