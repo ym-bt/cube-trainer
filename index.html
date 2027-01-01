@@ -97,6 +97,19 @@ code.alg-token{display:inline-block;background:#1e293b;color:#fff;border-radius:
 .face-btns button:hover{background:#bae6fd}
 .status{min-height:1.6em;text-align:center;font-weight:900;font-size:1.05rem}
 .status.good{color:#15803d}
+.goal-line{background:#f0fdf4;border:3px solid #1e293b;border-radius:14px;padding:.55rem .8rem;font-weight:800;text-align:center;margin:.4rem 0}
+.goal-line b{color:#15803d}
+.holdbox{background:#fff7ed;border:3px dashed #c2410c;border-radius:14px;padding:.55rem .8rem;font-weight:800;margin:.5rem 0}
+.donecheck{background:#f0fdf4;border:3px solid #15803d;border-radius:14px;padding:.55rem .8rem;font-weight:800;margin:.5rem 0}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.tips-grid .col{border:3px solid #1e293b;border-radius:16px;padding:.8rem}
+.tips-grid .col.good{background:#f0fdf4} .tips-grid .col.ng{background:#fef2f2}
+.tips-grid ul{margin:.3rem 0;padding-left:1.2rem}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;text-align:center;margin:.8rem 0}
+.roadmap .rm{border:3px solid #1e293b;border-radius:16px;padding:.6rem .4rem;background:#fff;font-weight:900}
+.roadmap .rm small{display:block;font-weight:700;color:var(--muted)}
+.trigger-note{background:#ede9fe;border:3px solid #1e293b;border-radius:14px;padding:.6rem .8rem;font-weight:800;margin:.5rem 0}
+@media (max-width:680px){.tips-grid{grid-template-columns:1fr}.roadmap{grid-template-columns:repeat(2,1fr)}}
 .quiz-q{background:#f8fafc;border:3px solid #1e293b;border-radius:16px;padding:.9rem;margin:.8rem 0}
 .quiz-q p.q{font-weight:900;font-size:1.08rem;margin:.2rem 0 .6rem}
 .opts{display:grid;gap:.5rem}
@@ -181,6 +194,13 @@ table.tbl th{background:#fef9c3}
     <h1>楽しく冒険しながら<br>キューブマスターを目指そう！</h1>
     <p>CFOP法は、キューブを速くそろえるための「4つのステージ」です。1ステージずつ、実際にキューブを動かしながら覚えていきましょう。</p>
     <p><span class="tag">C：クロス</span><span class="tag">F：F2L</span><span class="tag">O：OLL</span><span class="tag">P：PLL</span></p>
+    <div class="roadmap" aria-hidden="true">
+      <div class="rm">C クロス<small>白い十字</small></div>
+      <div class="rm">F F2L<small>ペアで2段</small></div>
+      <div class="rm">O OLL<small>上面を黄色に</small></div>
+      <div class="rm">P PLL<small>側面をそろえる</small></div>
+    </div>
+    <p><span class="tag">持ち方：白が下・黄色が上</span><span class="tag">センターが目印</span></p>
   </div>
 
   <div class="card">
@@ -233,7 +253,9 @@ table.tbl th{background:#fef9c3}
       <tr><td><code class="alg-token">R'</code></td><td>右の面を逆回りに1かい回す</td><td>Rの反対方向。プライムは「逆」を表します</td></tr>
       <tr><td><code class="alg-token">R2</code></td><td>右の面を2かい回す（180度）</td><td>どちらの方向でも同じ場所に来ます</td></tr>
     </table></div>
+    <div class="holdbox"><b>持ち方：</b>黄色のセンターが上、白のセンターが下。センター同士は絶対に動きません。だから、各面の「完成の色」はセンターで決まります。エッジやコーナーを探すときは、まずセンターを見よう。</div>
     <div class="callout"><b>コツ：</b>「時計回り」は、その面を見たときの向きです。たとえば R は右側を見て時計回り、U は上を見て（キューブを上から見て）時計回りです。実際に自分のキューブで1手ずつ試してみましょう。</div>
+    <div class="trigger-note"><b>トリガー（お決まりの短い動き）：</b><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code> は、色々な手順の中で何度も出てくる基本の動きです。1手ずつばらばらに覚えず「セット」で覚えると、指が勝手に動くようになります。まずは自由回しで何度も回してみよう。</div>
     <p>また、M は真ん中の列、E は真ん中の段、S は真ん中のスライスを表します。真ん中の列 M は L と同じ向きに回します（左側面を時計回りに見た方向）。この教材の後半で出てきます。</p>
     <button type="button" class="btn primary big" data-goto="cross">STAGE 1 クロスへ進む →</button>
   </div>
@@ -245,6 +267,8 @@ table.tbl th{background:#fef9c3}
     <span class="badge" data-stage-badge="cross">STAGE 1</span>
     <h2>クロス：白い十字を作ろう</h2>
     <p>CFOPの最初のステージは、<b>白い面に十字（クロス）</b>を作ることです。白い面を下にしてキューブを持ち、白いセンターから十字が伸びる形にします。</p>
+    <div class="holdbox"><b>持ち方：</b>白が下・黄色が上。白いセンターを下にしたまま、下の面はなるべく回しません。上の面（黄色側）を回して、エッジを下に「落とす」イメージです。</div>
+    <div class="donecheck"><b>完成チェック：</b>下を見て、白い十字がセンターから4方向に伸びていて、十字の腕の色が各センターとそろえば完成です。</div>
     <ol class="lesson-steps">
       <li><b>目標を確認する。</b>下の白い面の中心から、前・後ろ・右・左へ白いエッジが伸びて十字になれば完成です。</li>
       <li><b>白いエッジを4つ探す。</b>白いエッジピースは「白＋もう1色」のピースです。まず全部見つけましょう。</li>
@@ -281,6 +305,8 @@ table.tbl th{background:#fef9c3}
     <span class="badge" data-stage-badge="f2l">STAGE 2</span>
     <h2>F2L：最初の2段を「ペア」でそろえよう</h2>
     <p>F2L は「First Two Layers」、「最初の2段」という意味です。コーナーとエッジを<b>ペア（セット）</b>にして、スロットに入れるのがCFOPの速さの秘密です。</p>
+    <div class="holdbox"><b>持ち方：</b>白が下・黄色が上。入れたいスロット（ペアが入る場所）を、自分の右前（右手の前あたり）に置くと動きが見やすくなります。</div>
+    <div class="donecheck"><b>完成チェック：</b>下2段の側面がそろっていて、白い面がそろえば、そのペアは完成です。1ペアずつ、全部で4ペア入れます。</div>
     <ol class="lesson-steps">
       <li><b>ペアの作り方を知る。</b>白い面が下のとき、F2Lのペアは「白を含むコーナー」と「そのコーナーの色のうち白でない2色へのエッジ」です。たとえば右前（赤と青のセンター側）のスロットなら、白・赤・青のコーナーと、赤・青のエッジがペアになります。</li>
       <li><b>ペアを上の面で作る。</b>コーナーとエッジを上の面でくっつけて「小さなかたまり」にします。</li>
@@ -319,6 +345,8 @@ table.tbl th{background:#fef9c3}
     <span class="badge" data-stage-badge="oll">STAGE 3</span>
     <h2>OLL：上の面を全部黄色にしよう</h2>
     <p>OLL は「Orientation of Last Layer」、「最後の面の向きそろえ」という意味です。目標は、<b>上の面を全部黄色</b>にすることです。下2段（白と側面）はそのままに保つのが大切です。</p>
+    <div class="holdbox"><b>持ち方：</b>黄色が上。ここで見るのは「上の黄色ステッカー」だけです。コーナーの黄色を数えたり、側面の色を見たりしないで、まずエッジの形（ドット・L字・一直線・十字）を読みます。</div>
+    <div class="donecheck"><b>完成チェック：</b>上から見て黄色が全部そろえば完成です。コーナーがどんな色を向いていても、このステージでは気にしません（次のSuneでそろえます）。</div>
     <ol class="lesson-steps">
       <li><b>まず黄色い十字を作る。</b>手順 <code class="alg-token">F</code><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code><code class="alg-token">F'</code> を使うと、エッジの向きが1つずつそろっていきます。</li>
       <li><b>コーナーの向きをそろえる。</b>十字ができたら、コーナーの黄色ステッカーを上に向ける手順（Sune 系）を使います。</li>
@@ -329,6 +357,10 @@ table.tbl th{background:#fef9c3}
       <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div>ライン（横2つ・一直線）<br><span class="muted">1回で十字</span></div>
       <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i></div>L字（となり合わせ2本）<br><span class="muted">2つ目の手順1回</span></div>
       <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i><i></i></div>十字（完成）</div>
+    </div>
+    <div class="tips-grid">
+      <div class="col good"><h3>上手くいくコツ</h3><ul><li>1手順のあと、もう一度形を読み直す（ドット→L字→一直線→十字）</li><li>始める前に「持ち方」を合わせる（一直線は横向き、L字は画面の左上）</li><li>コーナーの黄色は数えない。エッジの黄色だけを見る</li></ul></div>
+      <div class="col ng"><h3>よくある間違い</h3><ul><li>コーナーの黄色を十字の一部だと思ってしまう</li><li>形を読み直さずに、手順を続けてしまう</li><li>L字（となり合わせ）と一直線（向かい合わせ）を混ぜる</li></ul></div>
     </div>
     <div class="callout"><b>プレイヤーで試そう：</b>「ドット」「ライン」「L字」「Sune」「Anti-Sune」のケースを切り替えられます。ドットは、1つ目の手順 <code class="alg-token">F</code><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code><code class="alg-token">F'</code> のあとに U2（上を180度）をはさみ、2つ目の手順 <code class="alg-token">F</code><code class="alg-token">U</code><code class="alg-token">R</code><code class="alg-token">U'</code><code class="alg-token">R'</code><code class="alg-token">F'</code> を行うと十字になります。ラインは1つ目の手順、L字は2つ目の手順を1回で十字になります（一直線は線が横になるように持ちます）。Sune 系は、十字がそろった状態からコーナーの黄色をそろえる手順です。黄色コーナーが2つや0つのときは、Suneを最大2回行うとそろいます。</div>
     <p>本当のOLLには57種類のパターンがありますが、この教材では「十字を作る手順」と「Suneでコーナーをそろえる手順」の2つを中心に覚えます。この2つを組み合わせると、上の面を黄色にできます。</p>
@@ -351,6 +383,8 @@ table.tbl th{background:#fef9c3}
     <span class="badge" data-stage-badge="pll">STAGE 4</span>
     <h2>PLL：側面の色をそろえてゴール！</h2>
     <p>PLL は「Permutation of Last Layer」、「最後の面の並べ替え」という意味です。上の面はもう全部黄色です。最後は、<b>側面の色をそろえる</b>だけです。</p>
+    <div class="holdbox"><b>持ち方：</b>黄色が上。上の黄色はそのままです。見るのは側面だけ。まず「ヘッドライト」（同じ色が2つとなり合わせ）を探します。</div>
+    <div class="donecheck"><b>完成チェック：</b>側面が全部そろえばゴール！手順のあと上面を少し回して合わせることもあります。</div>
     <ol class="lesson-steps">
       <li><b>まずコーナーの位置をそろえる。</b>コーナーが正しい場所に入ると、側面の色が2つずつそろって見えます。</li>
       <li><b>次にエッジの位置をそろえる。</b>エッジだけをぐるっと入れ替える手順を使うと、最後の色ずれが直ります。</li>
@@ -548,6 +582,7 @@ function initPlayer(el, config){
 
   el.innerHTML =
     '<div class="player-head"><h3>🧩 ' + config.title + '</h3></div>' +
+    '<div class="goal-line"></div>' +
     '<div class="case-row" role="group" aria-label="ケース選択"></div>' +
     '<p class="case-note muted" style="margin:.2rem 0"></p>' +
     '<div class="cube-box"></div>' +
@@ -569,6 +604,7 @@ function initPlayer(el, config){
     '<p class="kbd-hint" style="text-align:center">キーボード：この枠を選んで ← → キーでも進めたり戻したりできます。（スマホでは「つぎへ」ボタンを使ってね）</p>';
 
   const caseRow = el.querySelector('.case-row');
+  const goalLine = el.querySelector('.goal-line');
   const noteEl = el.querySelector('.case-note');
   const cubeBox = el.querySelector('.cube-box');
   const tokBox = el.querySelector('.tokens');
@@ -599,6 +635,7 @@ function initPlayer(el, config){
     caseIdx = i;
     caseRow.querySelectorAll('button').forEach((b,j) => b.classList.toggle('sel', j===i));
     const c = curCase();
+    goalLine.innerHTML = '<b>ゴール：</b>' + (config.goalText || '手順を最後まで進めると完成です。');
     noteEl.textContent = c.note || '';
     startState = applyAlg(solvedState(), c.scramble);
     resetToStart();
@@ -724,6 +761,7 @@ const T_PERM = "R U R' U' R' F R2 U' R' U' R U R' F'";
 
 initPlayer(document.getElementById('player-cross'), {
   title: 'クロス練習',
+  goalText: '白い十字が下にできて、腕の色がセンターとそろうこと。下の面はなるべく回しません。',
   cases: [
     {id:'r2', label:'ケースA：右の白エッジ', scramble:'R2', solution:'R2', goal:'solve',
      note:'白と赤のエッジが右上の面（UR）に、白が上を向いて見えます。R2（右を2回）で下に入ります。もう一度押すと元に戻ります。'},
@@ -741,6 +779,7 @@ initPlayer(document.getElementById('player-cross'), {
 });
 initPlayer(document.getElementById('player-f2l'), {
   title: 'F2L練習',
+  goalText: 'ペア（コーナー＋エッジ）が下2段のスロットにまっすぐ入ること。まず「白がどちらを向いているか」を見ます。',
   cases: [
     {id:'fr', label:'右前スロットのペア', scramble:"R' F R F'", solution:"F R' F' R", goal:'solve',
      note:'右前スロットのペア（白・赤・青のコーナーと赤・青のエッジ）が上の面にあります。F R\' F\' R でペアがそのまま下に入ります。'},
@@ -754,6 +793,7 @@ initPlayer(document.getElementById('player-f2l'), {
 });
 initPlayer(document.getElementById('player-oll'), {
   title: 'OLL練習',
+  goalText: '上の黄色エッジが十字になること。コーナーの黄色は数えません。エッジの形だけを見ます。',
   cases: [
     {id:'dot', label:'ドット（中心だけ）', scramble: CROSS_ALG+' '+CROSS_ALG+' U '+CROSS_ALG, solution: CROSS_ALG+' U2 '+CROSS_ALG2, goal:'edges',
      note:'黄色エッジが1つも上を向いていません（ドット）。黄色コーナーは1つだけ上を向いていますが、十字を作る手順はエッジの向きをそろえるものなので関係ありません。ドットは「1つ目の手順 → U2 → 2つ目の手順」で十字になります。2つ目は U と R の順番が少し違うので、トークンを1つずつ確認してみよう。'},
@@ -769,6 +809,7 @@ initPlayer(document.getElementById('player-oll'), {
 });
 initPlayer(document.getElementById('player-pll'), {
   title: 'PLL練習',
+  goalText: '側面の色が全部そろうこと。手順の前にヘッドライト（同じ色が2つとなり合わせ）を探します。',
   cases: [
     {id:'edge-cycle', label:'エッジサイクル', scramble: BEGINNER_U, solution: invertAlg(BEGINNER_U), goal:'solve',
      note:'上の面は全部黄色です。エッジだけがぐるっと入れ替わっています。手順を進めると側面がそろいます。'},
