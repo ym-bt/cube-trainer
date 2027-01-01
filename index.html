@@ -251,7 +251,7 @@ table.tbl th{background:#fef9c3}
       <li><b>エッジの色とセンターの色を合わせる。</b>たとえば「白と赤のエッジ」は、赤いセンターの列に入れます。白い十字の腕がセンターと色が合っていれば正解です。</li>
       <li><b>下の面をなるべく回さない。</b>すでに正しく入った白エッジを崩してしまうと大変です。上の面（黄色側）を回して、エッジを下に「落とす」イメージで入れます。</li>
     </ol>
-    <div class="callout bluebox"><b>図のかわりにキューブで確認：</b>下のプレイヤーで「R2」のケースと「B2」のケースを試してみてください。白いエッジが上の面に見えたら、その面を2回回すと下に入ります。</div>
+    <div class="callout bluebox"><b>図のかわりにキューブで確認：</b>下のプレイヤーで「R2」「B2」「白が横向き」「真ん中の段」「向きが反対」「チャレンジ」のケースを試してみてください。白が上の面に見えたらその面を2回回し、横を向いていたらUで向きを変えてから落とし、真ん中の段なら横の面を回し、向きが反対なら一度どかして入れなおします。</div>
   </div>
 
   <div class="player" id="player-cross" tabindex="0" aria-label="クロスの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
@@ -287,7 +287,7 @@ table.tbl th{background:#fef9c3}
       <li><b>スロットの真上にペアを置く。</b>スロットとは、ペアが入るべき空き場所（下2段のくぼみ）のことです。</li>
       <li><b>ペアを入れる。</b>下のプレイヤーの手順のように、数手でペアがまっすぐ下に落ちます。</li>
     </ol>
-    <div class="callout"><b>下のデモで試そう：</b>右前スロットのペアが上の面にできています。手順 <code class="alg-token">F</code><code class="alg-token">R'</code><code class="alg-token">F'</code><code class="alg-token">R</code> を1手ずつ進めると、ペアがスロットに入ります。途中で下2段がどう動くかよく見てください。</div>
+    <div class="callout"><b>下のデモで試そう：</b>「右前スロットのペア」「基本：R U R'」「反対まわし：R U' R'」「先にU：U R U' R'」の4ケースがあります。基本は「出して・回して・戻す」の R U R'、逆方向は R U' R'、ペアが作れないときは先に U で位置をそろえます。</div>
   </div>
 
   <div class="player" id="player-f2l" tabindex="0" aria-label="F2Lの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
@@ -326,10 +326,11 @@ table.tbl th{background:#fef9c3}
     <h3>黄色い十字のパターン</h3>
     <div class="pattern-row">
       <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i></div>ドット（中心だけ）<br><span class="muted">2種類の手順＋U2</span></div>
-      <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div>ライン（横2つ）<br><span class="muted">1回で十字</span></div>
+      <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div>ライン（横2つ・一直線）<br><span class="muted">1回で十字</span></div>
+      <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i><i></i></div>L字（となり合わせ2本）<br><span class="muted">1回で十字</span></div>
       <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i><i></i></div>十字（完成）</div>
     </div>
-    <div class="callout"><b>プレイヤーで試そう：</b>「ドット」「ライン」「Sune」「Anti-Sune」の4つのケースを切り替えられます。ドットは、1つ目の手順 <code class="alg-token">F</code><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code><code class="alg-token">F'</code> のあとに U2（上を180度）をはさみ、2つ目の手順 <code class="alg-token">F</code><code class="alg-token">U</code><code class="alg-token">R</code><code class="alg-token">U'</code><code class="alg-token">R'</code><code class="alg-token">F'</code> を行うと十字になります。ラインは、1つ目の手順を1回で十字になります。Sune 系は、十字がそろった状態からコーナーの黄色をそろえる手順です。</div>
+    <div class="callout"><b>プレイヤーで試そう：</b>「ドット」「ライン」「L字」「Sune」「Anti-Sune」のケースを切り替えられます。ドットは、1つ目の手順 <code class="alg-token">F</code><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code><code class="alg-token">F'</code> のあとに U2（上を180度）をはさみ、2つ目の手順 <code class="alg-token">F</code><code class="alg-token">U</code><code class="alg-token">R</code><code class="alg-token">U'</code><code class="alg-token">R'</code><code class="alg-token">F'</code> を行うと十字になります。ラインとL字は、1つ目の手順を1回で十字になります（一直線は線が横になるように持ちます）。Sune 系は、十字がそろった状態からコーナーの黄色をそろえる手順です。黄色コーナーが2つや0つのときは、Suneを最大2回行うとそろいます。</div>
     <p>本当のOLLには57種類のパターンがありますが、この教材では「十字を作る手順」と「Suneでコーナーをそろえる手順」の2つを中心に覚えます。この2つを組み合わせると、上の面を黄色にできます。</p>
   </div>
 
@@ -355,8 +356,8 @@ table.tbl th{background:#fef9c3}
       <li><b>次にエッジの位置をそろえる。</b>エッジだけをぐるっと入れ替える手順を使うと、最後の色ずれが直ります。</li>
       <li><b>U（上の面）を回して、完成形に合わせる。</b>手順のあとに上の面を少し回すだけで、全部そろうことがあります。</li>
     </ol>
-    <div class="callout"><b>プレイヤーで試そう：</b>「エッジサイクル」「Z」「H」「Aa」の4つのケースがあります。どれも、上の面が全部黄色の状態から始まります。手順を進めると側面の色がそろっていきます。</div>
-    <p>本当のPLLには21種類のパターンがありますが、この教材では代表的な4つを紹介します。まずは「コーナー→エッジ」の順番と、手順を1手ずつ追う感覚をつかみましょう。</p>
+    <div class="callout"><b>プレイヤーで試そう：</b>「エッジサイクル」「Z」「H」「Aa」「Ua」「Ub」「T」のケースがあります。どれも、上の面が全部黄色の状態から始まります。手順を進めると側面の色がそろっていきます。まずコーナーのヘッドライト（同じ色が2つとなり合わせ）を探し、コーナーをそろえてからエッジをそろえます。ヘッドライトがないときは Tパームを1回行うと現れます。</div>
+    <p>本当のPLLには21種類のパターンがありますが、この教材では代表的なケースを紹介します。まずは「コーナー→エッジ」の順番と、手順を1手ずつ追う感覚をつかみましょう。</p>
   </div>
 
   <div class="player" id="player-pll" tabindex="0" aria-label="PLLの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
@@ -481,6 +482,7 @@ function topAllYellow(state){
 function goalMet(state, goal){
   if(goal === 'edges') return topEdgesYellow(state) && lowerIntact(state);
   if(goal === 'oll') return topAllYellow(state) && lowerIntact(state);
+  if(goal === 'dfedge') return state.get(keyOf([0,-1,1],[0,-1,0])) === 'white' && state.get(keyOf([0,-1,1],[0,0,1])) === 'blue' && lowerIntact(state);
   return isSolved(state);
 }
 
@@ -716,6 +718,9 @@ const BEGINNER_U = "R U' R U R U R U' R' U' R2";
 const Z_PERM = "R2 U2 R U2 R2 U2 R2 U2 R U2 R2";
 const H_PERM = "M2 U M2 U2 M2 U M2";
 const AA_PERM = "R' F R' B2 R F' R' B2 R2";
+const UA_PERM = "R U' R U R U R U' R' U' R2";
+const UB_PERM = "R2 U R U R' U' R' U' R' U R'";
+const T_PERM = "R U R' U' R' F R2 U' R' U' R U R' F'";
 
 initPlayer(document.getElementById('player-cross'), {
   title: 'クロス練習',
@@ -723,14 +728,28 @@ initPlayer(document.getElementById('player-cross'), {
     {id:'r2', label:'ケースA：右の白エッジ', scramble:'R2', solution:'R2', goal:'solve',
      note:'白と赤のエッジが右上の面（UR）に、白が上を向いて見えます。R2（右を2回）で下に入ります。もう一度押すと元に戻ります。'},
     {id:'b2', label:'ケースB：後ろの白エッジ', scramble:'B2', solution:'B2', goal:'solve',
-     note:'白と緑のエッジが後ろの上（UB）に来ています。B2（後ろを2回）で正しい場所に入ります。'}
+     note:'白と緑のエッジが後ろの上（UB）に来ています。B2（後ろを2回）で正しい場所に入ります。'},
+    {id:'p2', label:'白が横向きのエッジ', scramble:"F2 U F'", solution:"F U' F2", goal:'solve',
+     note:'白と緑のエッジは左の段（DL）の正しい場所にあるのに、白が左を向いていて横向きです。まず F で前の面を回してエッジを上の段に出し、U\' で上の段を回して向きを変えてから、F2 で下に落とすと白が下を向いて入ります。このまま F2 で落とすと白が横のまま入ってしまいます。'},
+    {id:'p3', label:'真ん中の段のエッジ', scramble:'F', solution:"F'", goal:'solve',
+     note:'白と緑のエッジが真ん中の段にあります。白が左の面、緑が前の面にいます。F\' で前の面を反時計まわりに回すと、そのまま下の正しい場所に入ります。'},
+    {id:'p5', label:'向きが反対のエッジ', scramble:"F' D F", solution:"F' D' F", goal:'solve',
+     note:'白と緑のエッジが正しい場所にあるのに、白が横を向いています（反転）。F\' で一旦どかして、D\' で下の面を回して、F で戻すと白が下を向いて入ります。'},
+    {id:'challenge', label:'チャレンジ：4本のクロス', scramble:'F2 R2 B2 L2', solution:'L2 B2 R2 F2', goal:'solve',
+     note:'4本の白いエッジが上の段にばらばらにある状態から、全ての面を半回転してクロスを作ります。それぞれのエッジがどの面の下に入るか考えてから再生してみよう。'}
   ]
 });
 initPlayer(document.getElementById('player-f2l'), {
   title: 'F2L練習',
   cases: [
     {id:'fr', label:'右前スロットのペア', scramble:"R' F R F'", solution:"F R' F' R", goal:'solve',
-     note:'右前スロットのペア（白・赤・青のコーナーと赤・青のエッジ）が上の面にあります。F R\' F\' R でペアがそのまま下に入ります。'}
+     note:'右前スロットのペア（白・赤・青のコーナーと赤・青のエッジ）が上の面にあります。F R\' F\' R でペアがそのまま下に入ります。'},
+    {id:'rur', label:'基本：R U R\'', scramble:"R U' R'", solution:"R U R'", goal:'solve',
+     note:'白・緑・赤のコーナーが右上にあり、緑・赤のエッジが上の段にあります。R U R\' は「出して・回して・戻す」基本の動きです。'},
+    {id:'rurp', label:'反対まわし：R U\' R\'', scramble:"R U R'", solution:"R U' R'", goal:'solve',
+     note:'上の段を反時計まわりに回すバージョンです。エッジの場所によって R U R\' か R U\' R\' を使い分けます。'},
+    {id:'urur', label:'先にU：U R U\' R\'', scramble:"R U R' U'", solution:"U R U' R'", goal:'solve',
+     note:'ペアがすぐには作れないときは、まず U で上の段を回して位置をそろえてから入れます。エッジの位置によって U・U\'・U2 を使い分けます。'}
   ]
 });
 initPlayer(document.getElementById('player-oll'), {
@@ -739,7 +758,9 @@ initPlayer(document.getElementById('player-oll'), {
     {id:'dot', label:'ドット（中心だけ）', scramble: CROSS_ALG+' '+CROSS_ALG+' U '+CROSS_ALG, solution: CROSS_ALG+' U2 '+CROSS_ALG2, goal:'edges',
      note:'黄色エッジが1つも上を向いていません（ドット）。黄色コーナーは1つだけ上を向いていますが、十字を作る手順はエッジの向きをそろえるものなので関係ありません。ドットは「1つ目の手順 → U2 → 2つ目の手順」で十字になります。2つ目は U と R の順番が少し違うので、トークンを1つずつ確認してみよう。'},
     {id:'line', label:'ライン（横2つ）', scramble: CROSS_ALG+' '+CROSS_ALG, solution: CROSS_ALG, goal:'edges',
-     note:'黄色エッジが左右に2つそろったラインです。手順を1回行うと十字になります。'},
+     note:'黄色エッジが左右に2つそろったラインです。手順を1回行うと十字になります。ステッカーは2本隣り合っている形です。'},
+    {id:'l-shape', label:'L字（となり合わせ2本）', scramble: CROSS_ALG2, solution: CROSS_ALG, goal:'edges',
+     note:'黄色エッジが2本となり合わせのL字です。1つ目の手順 F R U R\' U\' F\' を1回で十字になります。L字が左上（9時と12時）にくる向きで試してみよう。'},
     {id:'sune', label:'Sune（スーネ）', scramble: invertAlg(SUNE), solution: SUNE, goal:'oll',
      note:'黄色い十字はそろっていますが、コーナーの黄色がまだそろっていません。Sune を行うとそろいます。'},
     {id:'antisune', label:'Anti-Sune', scramble: invertAlg(ANTISUNE), solution: ANTISUNE, goal:'oll',
@@ -756,7 +777,13 @@ initPlayer(document.getElementById('player-pll'), {
     {id:'h', label:'Hパーム', scramble: invertAlg(H_PERM), solution: H_PERM, goal:'solve',
      note:'両側のエッジを入れ替える形（Hパーム）です。M（真ん中の列）も使います。'},
     {id:'aa', label:'Aaパーム', scramble: invertAlg(AA_PERM), solution: AA_PERM, goal:'solve',
-     note:'コーナーが入れ替わった形（Aaパーム）です。コーナーをそろえてからエッジを整える練習になります。'}
+     note:'コーナーが入れ替わった形（Aaパーム）です。この手順でコーナーをそろえてからエッジを整える練習になります。'},
+    {id:'ua', label:'Uaパーム', scramble: UB_PERM, solution: UA_PERM, goal:'solve',
+     note:'コーナーがそろっていて、エッジが3つだけぐるっと動いています（Uaパーム）。すでにそろっているエッジを手前にしてから始めると、3つのエッジがぐるっと入れ替わります。'},
+    {id:'ub', label:'Ubパーム', scramble: UA_PERM, solution: UB_PERM, goal:'solve',
+     note:'エッジが反対方向に動くときは Ubパームを使います。UaとUbは反対の動きです。どちらか1つを覚えて、必要なら2回やってもそろいます。'},
+    {id:'t', label:'Tパーム', scramble: T_PERM, solution: T_PERM, goal:'solve',
+     note:'コーナーとエッジが1つずつ入れ替わる形です。ヘッドライト（同じ色が2つとなり合わせ）が左側に来るように持つと、コーナーがそろいます。ヘッドライトがないときは、まずこの手順を1回行うとヘッドライトが現れます。'}
   ]
 });
 
@@ -849,7 +876,9 @@ const QUIZZES = {
     {q:'白いエッジを正しい場所に入れるため、大切なことは？', opts:['エッジの色と、センターの色を合わせる','大きい音を立てて回す','目をつぶって回す'], a:0,
      ok:'正解！「白＋赤」のエッジなら赤いセンターの列に入れます。', ng:'ううん、色の合わせ方を思い出してみよう。「色とセンターを合わせる」が答えです。'},
     {q:'白いエッジを入れるとき、気をつけることは？', opts:['下の白い面をなるべく回さない','完成したエッジを何度も崩す','キューブを投げる'], a:0,
-     ok:'そのとおり！すでにできたエッジを崩さないのがコツです。', ng:'惜しい！できあがったエッジを崩さないようにするのが大切です。'}
+     ok:'そのとおり！すでにできたエッジを崩さないのがコツです。', ng:'惜しい！できあがったエッジを崩さないようにするのが大切です。'},
+    {q:'白いエッジが正しい場所にあるのに白が横を向いている（反転）。どう直しますか？', opts:["F' D' F で一度どかして入れなおす",'そのままにする','D2 で回す'], a:0,
+     ok:'そのとおり！一度どかして下の面を回してから戻すと向きが直ります。', ng:'惜しい！一度どかして入れなおすのが正解です。プレイヤーの「向きが反対のエッジ」で確認してみよう。'}
   ],
   f2l: [
     {q:'F2Lの「ペア」とは、何と何のセットですか？', opts:['コーナーとエッジ','センターとセンター','エッジとエッジ'], a:0,
@@ -857,7 +886,9 @@ const QUIZZES = {
     {q:'ペアは、入れる前にどこで作りますか？', opts:['上の面','下の面','キューブの外'], a:0,
      ok:'そのとおり！上の面でペアを作ってから、スロットに入れます。', ng:'ううん、ペアは上の面で作ってから入れます。'},
     {q:'F2Lは、最初の何段をそろえる方法ですか？', opts:['最初の2段','最初の1段だけ','全部の面を一度に'], a:0,
-     ok:'正解！First Two Layers、最初の2段です。', ng:'惜しい！F2Lは「最初の2段」という意味でしたね。'}
+     ok:'正解！First Two Layers、最初の2段です。', ng:'惜しい！F2Lは「最初の2段」という意味でしたね。'},
+    {q:"基本の手順「R U R'」はどんな動き？", opts:['出して・回して・戻す','回して・出して・回す','戻して・出して・回す'], a:0,
+     ok:'そのとおり！Rで出して、Uで回して、R\'で戻す、が基本のリズムです。', ng:'ううん、正しくは「出して・回して・戻す」でした。プレイヤーで見てみよう。'}
   ],
   oll: [
     {q:'OLLの目標は？', opts:['上の面を全部黄色にする','下の面を全部白くする','側面を全部そろえる'], a:0,
@@ -865,7 +896,9 @@ const QUIZZES = {
     {q:'黄色エッジが中心だけの「ドット」から十字を作るとき、手順は何回使いますか？', opts:['2種類の手順を1回ずつ＋途中でU2','1回だけ','10回'], a:0,
      ok:'そのとおりです。ドットは2種類の手順の間にU2をはさみ、ラインは1回でしたね。', ng:'ううん、ドットは2種類の手順を1回ずつ、間にU2をはさむのでした。プレイヤーでもう一度試してみよう。'},
     {q:'十字ができてから、コーナーの黄色をそろえる手順は？', opts:['Sune 系の手順','R2 の手順','何もしない手順'], a:0,
-     ok:'正解！Suneでコーナーの向きをそろえます。', ng:'惜しい！コーナーそろえはSune系の手順でしたね。'}
+     ok:'正解！Suneでコーナーの向きをそろえます。', ng:'惜しい！コーナーそろえはSune系の手順でしたね。'},
+    {q:'黄色のエッジが「一直線」のとき、どうやって持ちますか？', opts:['線が横になるように持つ','線が縦のまま','どちらでもいい'], a:0,
+     ok:'そのとおり！線が横のときに手順を行うと十字になります。', ng:'惜しい！一直線は横に持つのが正解でした。'}
   ],
   pll: [
     {q:'PLLのときにそろうべきものは？', opts:['側面の色','下の面の白','センターの色'], a:0,
@@ -873,7 +906,9 @@ const QUIZZES = {
     {q:'PLLで先にそろえるとやりやすいのは？', opts:['コーナーの位置','エッジの位置','何でもよい'], a:0,
      ok:'そのとおり！コーナーをそろえてからエッジを整えます。', ng:'ううん、先にコーナーをそろえるとエッジがやりやすくなります。'},
     {q:'エッジだけを入れ替える練習で使った手順は、どんな効果がありますか？', opts:['エッジがぐるっと入れ替わる','色が変わる','キューブが壊れる'], a:0,
-     ok:'正解！エッジサイクルの手順でぐるっと入れ替わります。', ng:'惜しい！エッジがぐるっと入れ替わるのが効果でした。もう一度プレイヤーで確認してみよう。'}
+     ok:'正解！エッジサイクルの手順でぐるっと入れ替わります。', ng:'惜しい！エッジがぐるっと入れ替わるのが効果でした。もう一度プレイヤーで確認してみよう。'},
+    {q:'「ヘッドライト」とは何ですか？', opts:['上の段で同じ色が2つとなり合わせになっているところ','白い十字のこと','黄色の中心のこと'], a:0,
+     ok:'そのとおり！ヘッドライト印はコーナーをそろえる目印です。', ng:'惜しい！ヘッドライトは、上の段で同じ色が2つとならんだところでした。'}
   ]
 };
 function initQuiz(stageId){
