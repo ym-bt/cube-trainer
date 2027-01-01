@@ -85,6 +85,20 @@ code.alg-token{display:inline-block;background:#1e293b;color:#fff;border-radius:
 .player h3{margin:.2rem 0}
 .cube-box{display:flex;justify-content:center;padding:.5rem 0 .2rem}
 .cube-box svg{width:min(340px,86vw);height:auto}
+.cube-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;justify-content:center}
+.cube-wrap{position:relative;display:inline-block}
+.cube-wrap svg{display:block}
+.move-hint{overflow:visible}
+.net-box{text-align:center}
+.net-title{font-weight:900;margin:.3rem 0}
+.face-grid{display:grid;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center}
+.fg-cell{width:44px;height:44px;border-radius:10px;border:3px solid #1e293b;display:block}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin:.8rem 0}
+.atlas-card{border:3px solid #1e293b;border-radius:16px;padding:.6rem;background:#f8fafc;text-align:center}
+.atlas-card h4{margin:.2rem 0;font-size:1rem}
+.atlas-card .face-grid{grid-template-columns:repeat(3,30px);gap:3px}
+.atlas-card .fg-cell{width:30px;height:30px;border-radius:7px;border-width:2px}
+.atlas-card p{font-size:.9rem;margin:.35rem 0;line-height:1.5}
 .case-row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
 .case-row button{border:3px solid #1e293b;background:#fff;border-radius:999px;padding:.4rem .9rem;font-weight:900;cursor:pointer;min-height:44px;box-shadow:0 3px 0 #1e293b}
 .case-row button.sel{background:var(--yellow)}
@@ -131,7 +145,9 @@ footer.site{text-align:center;padding:1.2rem;color:#075985;font-weight:700}
   .header-in{justify-content:center}
 }
 @media (max-width:560px){
-  main{padding:.7rem .6rem 3rem}
+  main{padding:.7rem .6rem 3rem;min-width:0}
+  .view{min-width:0}
+  .card,.player,.hero{min-width:0}
   .header-in{padding:.45rem .6rem;gap:.45rem}
   .logo{font-size:1rem}
   .logo-badge{width:28px;height:28px}
@@ -157,6 +173,14 @@ footer.site{text-align:center;padding:1.2rem;color:#075985;font-weight:700}
   .face-table{grid-template-columns:repeat(2,1fr)}
   .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.6rem -0.2rem;padding:0 .2rem}
   .tbl-wrap table.tbl{margin:0;min-width:430px}
+  .cube-row{flex-direction:column;align-items:center;min-width:0}
+  .cube-wrap{max-width:100%}
+  .cube-wrap>svg:first-child{width:min(320px,88vw);height:auto;max-width:100%}
+  .card p,.card li,.holdbox,.donecheck,.callout,.trigger-note,.goal-line,.status{overflow-wrap:anywhere;min-width:0}
+  .face-btns{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  .case-row button{max-width:100%}
+  .face-grid{grid-template-columns:repeat(3,38px)}
+  .fg-cell{width:38px;height:38px}
   .kbd-hint{display:none}
   .tok{font-size:1rem;padding:.35rem .55rem}
   .status{font-size:1rem}
@@ -178,6 +202,7 @@ table.tbl th{background:#fef9c3}
     <nav class="main-nav" aria-label="メインメニュー">
       <button type="button" data-nav="home" class="active">HOME</button>
       <button type="button" data-nav="notation">記号入門</button>
+      <button type="button" data-nav="patterns">パターン図鑑</button>
       <button type="button" data-nav="cross">STAGE 1 クロス</button>
       <button type="button" data-nav="f2l">STAGE 2 F2L</button>
       <button type="button" data-nav="oll">STAGE 3 OLL</button>
@@ -222,6 +247,12 @@ table.tbl th{background:#fef9c3}
   <div class="stage-grid" id="home-stage-cards"></div>
 
   <div class="card">
+    <h2>パターン図鑑</h2>
+    <p>クロス・F2L・OLL・PLLで練習する全部のパターンを、平らな面の図で一覧できます。「この形はどの手順？」と探すときに使ってね。</p>
+    <button type="button" class="btn primary big" data-goto="patterns">パターン図鑑を見る →</button>
+  </div>
+
+  <div class="card">
     <h2>遊び方</h2>
     <ol class="lesson-steps">
       <li>各ステージの説明を読んで、キューブを1手ずつ進めたり戻したりしよう。</li>
@@ -261,21 +292,33 @@ table.tbl th{background:#fef9c3}
   </div>
 </section>
 
+<!-- ============ PATTERNS ============ -->
+<section class="view" id="view-patterns" aria-label="パターン図鑑">
+  <div class="card">
+    <span class="badge">PATTERNS</span>
+    <h2>パターン図鑑：全部の形を一覧で見る</h2>
+    <p>各ステージのプレイヤーで練習するパターンを、全部ここに集めました。図は「そのステージで見る面」を平らに開いたものです。クロスとF2Lは下の白い面（D）、OLLとPLLは上の黄色い面（U）です。</p>
+    <p>形を見つけたら「練習する」を押すと、そのステージのプレイヤーでそのまま試せます。センターは絶対に動きません（下は白・上は黄色・前は青・後ろは緑・右は赤・左はオレンジ）。</p>
+    <div id="atlas-all"></div>
+    <button type="button" class="btn primary big" data-goto="cross">STAGE 1 クロスへ進む →</button>
+  </div>
+</section>
+
 <!-- ============ STAGE 1 CROSS ============ -->
 <section class="view" id="view-cross" aria-label="ステージ1 クロス">
   <div class="card">
     <span class="badge" data-stage-badge="cross">STAGE 1</span>
-    <h2>クロス：白い十字を作ろう</h2>
-    <p>CFOPの最初のステージは、<b>白い面に十字（クロス）</b>を作ることです。白い面を下にしてキューブを持ち、白いセンターから十字が伸びる形にします。</p>
-    <div class="holdbox"><b>持ち方：</b>白が下・黄色が上。白いセンターを下にしたまま、下の面はなるべく回しません。上の面（黄色側）を回して、エッジを下に「落とす」イメージです。</div>
-    <div class="donecheck"><b>完成チェック：</b>下を見て、白い十字がセンターから4方向に伸びていて、十字の腕の色が各センターとそろえば完成です。</div>
+    <h2>クロス：デイジーから白い十字を作ろう</h2>
+    <p>CFOPの最初のステージは、<b>白い面に十字（クロス）</b>を作ることです。完成した十字から始めるのではなく、崩れた状態から作るのが本番です。このページのプレイヤーは<b>下から</b>見ています（上の大きな絵が白い面で、下に「D面（平らに開いた図）」も出ます）。</p>
+    <div class="holdbox"><b>持ち方：</b>白が下・黄色が上。センターは動きません。白いエッジの「もう1色」が、そのセンターの色と合う場所が正しい場所です。</div>
+    <div class="donecheck"><b>完成チェック：</b>D面の図で、白い十字がセンターから4方向に伸びて、腕の色がセンターとそろえば完成です。</div>
     <ol class="lesson-steps">
-      <li><b>目標を確認する。</b>下の白い面の中心から、前・後ろ・右・左へ白いエッジが伸びて十字になれば完成です。</li>
-      <li><b>白いエッジを4つ探す。</b>白いエッジピースは「白＋もう1色」のピースです。まず全部見つけましょう。</li>
-      <li><b>エッジの色とセンターの色を合わせる。</b>たとえば「白と赤のエッジ」は、赤いセンターの列に入れます。白い十字の腕がセンターと色が合っていれば正解です。</li>
-      <li><b>下の面をなるべく回さない。</b>すでに正しく入った白エッジを崩してしまうと大変です。上の面（黄色側）を回して、エッジを下に「落とす」イメージで入れます。</li>
+      <li><b>デイジーを作る。</b>白いエッジを全部上の面に集め、白いステッカーを上に向ける。上の面に白い花びらが4つ（デイジー）が目印です。</li>
+      <li><b>色をそろえる。</b>上の面を回して、それぞれの白エッジの色とセンターの色を合わせます（白＋赤なら赤センターの下が正しい場所）。</li>
+      <li><b>落とす。</b>各サイドを半回転させると、デイジーが下に入って白い十字になります。</li>
+      <li><b>下でずれたらDでそろえる。</b>白い面を回して正しいセンターの下へ運ぶこともあります。</li>
     </ol>
-    <div class="callout bluebox"><b>図のかわりにキューブで確認：</b>下のプレイヤーで「R2」「B2」「上の段の白エッジ」「真ん中の段」「下で場所がちがう」「チャレンジ」のケースを試してみてください。白が上の面に見えたらその面を2回回して落とし、真ん中の段なら横の面を回し、下で場所がずれていたら D で正しいセンターの下へ運びます。</div>
+    <div class="callout bluebox"><b>プレイヤーで試そう：</b>「デイジーを落とす」「色をそろえて落とす」「1本だけ落とす」「下でずれたエッジをそろえる」「スクランブルからクロス」の順に、崩れた状態から十字を作ります。D面の図で完成形の十字を確認してください。</div>
   </div>
 
   <div class="player" id="player-cross" tabindex="0" aria-label="クロスの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
@@ -283,11 +326,11 @@ table.tbl th{background:#fef9c3}
   <div class="card">
     <h3>クロスを上手に作るコツ</h3>
     <ul>
-      <li>まず「白と赤」「白と青」など、<b>エッジのもう1色がセンターと合う場所</b>を考えます。</li>
-      <li>エッジが上の面にあるときは、白いステッカーが上を向いているものを狙うと入れやすいです。</li>
-      <li>1つのエッジを入れるとき、他のエッジまで崩さないように、回す面を選びます。</li>
+      <li>まず上の面に<b>デイジー（白い花びら4つ）</b>を作る。白いステッカーが上を向いたエッジを上の段に集めます。</li>
+      <li>次に上の面を回して、<b>エッジの色とセンターの色</b>をそろえます（白＋赤なら赤センターの下が正しい場所）。</li>
+      <li>そろったサイドから半回転で落とします。D面の図で十字が伸びるのを確認しましょう。</li>
     </ul>
-    <p>立方体の名人技は「クロスを作るときに、下の白い面を2手3手で回してしまう」ことですが、まずは白い面を回さずに4つ入れる練習から始めましょう。</p>
+    <p>名人技は「クロスを作るときに、下の白い面を2手3手で回してしまう」ことですが、まずはデイジー法で4本そろえる練習から始めましょう。</p>
   </div>
 
   <div class="card">
@@ -313,7 +356,7 @@ table.tbl th{background:#fef9c3}
       <li><b>スロットの真上にペアを置く。</b>スロットとは、ペアが入るべき空き場所（下2段のくぼみ）のことです。</li>
       <li><b>ペアを入れる。</b>下のプレイヤーの手順のように、数手でペアがまっすぐ下に落ちます。</li>
     </ol>
-    <div class="callout"><b>下のデモで試そう：</b>「右前スロットのペア」「基本：R U R'」「反対まわし：R U' R'」「先にU：U R U' R'」の4ケースがあります。基本は「出して・回して・戻す」の R U R'、逆方向は R U' R'、ペアが作れないときは先に U で位置をそろえます。</div>
+    <div class="callout"><b>下のデモで試そう：</b>4ケースとも右前スロット（FR）のペアです（白・赤・青のコーナーと赤・青のエッジ）。違いはペアの向きだけです。「右前スロットのペア」は F R' F' R、「基本：R U R'」はエッジが後ろにある形、「反対まわし：R U' R'」はコーナーが左前にある形、「先にU：U R U' R'」は先に上の段を回してそろえる形です。</div>
   </div>
 
   <div class="player" id="player-f2l" tabindex="0" aria-label="F2Lの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
@@ -513,20 +556,69 @@ function topAllYellow(state){
   }
   return true;
 }
+function isCross(state){
+  // White cross on D: each D edge has white down and its side colour matching that face centre.
+  return isCrossImpl(state);
+}
+function isCrossImpl(state){
+  const spots = [
+    {pos:[0,-1,1], side:[0,0,1], col:'blue'},
+    {pos:[0,-1,-1], side:[0,0,-1], col:'green'},
+    {pos:[1,-1,0], side:[1,0,0], col:'red'},
+    {pos:[-1,-1,0], side:[-1,0,0], col:'orange'}
+  ];
+  return spots.every(h => state.get(keyOf(h.pos,[0,-1,0]))==='white' && state.get(keyOf(h.pos,h.side))===h.col);
+}
+function crossCount(state){
+  const spots = [
+    {pos:[0,-1,1], side:[0,0,1], col:'blue'},
+    {pos:[0,-1,-1], side:[0,0,-1], col:'green'},
+    {pos:[1,-1,0], side:[1,0,0], col:'red'},
+    {pos:[-1,-1,0], side:[-1,0,0], col:'orange'}
+  ];
+  return spots.filter(h => state.get(keyOf(h.pos,[0,-1,0]))==='white' && state.get(keyOf(h.pos,h.side))===h.col).length;
+}
+function topDaisy(state){
+  // Daisy: all four white edges are in the U layer with white facing up.
+  const seen = new Map();
+  for(const [k,color] of state){
+    const bar = k.indexOf('|');
+    const pk = k.slice(0,bar);
+    if(!seen.has(pk)) seen.set(pk, []);
+    seen.get(pk).push({n:k.slice(bar+1).split(',').map(Number), c:color});
+  }
+  let n = 0;
+  for(const [pk, st] of seen){
+    if(st.length !== 2) continue;
+    const w = st.find(s => s.c === 'white');
+    if(!w) continue;
+    const pos = pk.split(',').map(Number);
+    if(pos[1] === 1 && w.n[1] === 1) n++;
+  }
+  return n === 4;
+}
 function goalMet(state, goal){
+  if(goal === 'cross') return isCrossImpl(state);
+  if(goal === 'daisy') return topDaisy(state);
   if(goal === 'edges') return topEdgesYellow(state) && lowerIntact(state);
   if(goal === 'oll') return topAllYellow(state) && lowerIntact(state);
   if(goal === 'dfedge') return state.get(keyOf([0,-1,1],[0,-1,0])) === 'white' && state.get(keyOf([0,-1,1],[0,0,1])) === 'blue' && lowerIntact(state);
   return isSolved(state);
 }
 
-/* ================= Cube renderer (isometric SVG: U, F, R faces) ================= */
-function proj(p){
-  const x=p[0], y=p[1], z=p[2];
-  return [150 + (x - z) * 37, 162 + (x + z) * 21 - y * 37];
-}
-function ptStr(p){ const q = proj(p); return q[0].toFixed(1)+','+q[1].toFixed(1); }
-function renderCubeSVG(state){
+/* ================= Cube renderer (isometric SVG: D, F, R faces, viewed from below) =================
+   Cross lessons need the WHITE (D) face visible, so the cube is drawn from below:
+   D on top, F (blue) left, R (red) right. Side centres stay fixed (blue=F, green=B, red=R, orange=L).
+   For OLL/PLL the yellow U face is hidden by this view, so those players flip to a top view. */
+function renderCubeSVG(state, viewMode){
+  const topView = (viewMode === 'top');
+  function proj(p){
+    const x=p[0], y=p[1], z=p[2];
+    if(topView) return [150 + (x - z) * 37, 162 + (x + z) * 21 - y * 37];
+    // from-below view: mirror vertically so D is on top and F/R stay left/right
+    return [150 + (x - z) * 37, 155 + (x + z) * 21 + y * 37];
+  }
+  function ptStr(p){ const q = proj(p); return q[0].toFixed(1)+','+q[1].toFixed(1); }
   let out = '';
   const half = 0.44;
   for(const [k, color] of state){
@@ -534,9 +626,11 @@ function renderCubeSVG(state){
     const pos = k.slice(0,bar).split(',').map(Number);
     const nrm = k.slice(bar+1).split(',').map(Number);
     const isU = nrm[0]===0 && nrm[1]===1 && nrm[2]===0;
+    const isD = nrm[0]===0 && nrm[1]===-1 && nrm[2]===0;
     const isF = nrm[0]===0 && nrm[1]===0 && nrm[2]===1;
     const isR = nrm[0]===1 && nrm[1]===0 && nrm[2]===0;
-    if(!isU && !isF && !isR) continue;
+    if(topView && !(isU || isF || isR)) continue;
+    if(!topView && !(isD || isF || isR)) continue;
     const c = [pos[0]+nrm[0], pos[1]+nrm[1], pos[2]+nrm[2]];
     const axes = [0,1,2].filter(a => nrm[a] === 0);
     const a1 = axes[0], a2 = axes[1];
@@ -545,12 +639,132 @@ function renderCubeSVG(state){
       const p = c.slice(); p[a1] += s1*half; p[a2] += s2*half;
       corners.push(p);
     }
-    // order corners around the square: (-,-) (+,-)? projected order must be a loop.
-    const ordered = [corners[0], corners[2], corners[3], corners[1]];
+    const ordered = topView ? [corners[0], corners[2], corners[3], corners[1]] : [corners[0], corners[1], corners[3], corners[2]];
     const points = ordered.map(ptStr).join(' ');
     out += '<polygon points="'+points+'" fill="'+COLOR_HEX[color]+'" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>';
   }
-  return '<svg viewBox="0 0 300 300" role="img" aria-label="キューブの絵。上の黄色い面、前、右側が見えます。">' + out + '</svg>';
+  const label = topView ? 'キューブの絵。上の黄色い面、前、右側が見えます。' : '下から見たキューブの絵。上の白い面、前、右側が見えます。';
+  return '<svg viewBox="0 0 300 300" role="img" aria-label="'+label+'">' + out + '</svg>';
+}
+function renderFaceGrid(state, faceName){
+  // Flat 3x3 grid for one face, rows top-to-bottom as seen looking at that face.
+  // Face orientation: U/D grids use B at top, F at bottom, L left, R right (net style).
+  const grids = {
+    U: {nrm:[0,1,0], rows:[[-1,1,-1],[0,1,-1],[1,1,-1],[-1,1,0],[0,1,0],[1,1,0],[-1,1,1],[0,1,1],[1,1,1]]},
+    D: {nrm:[0,-1,0], rows:[[-1,-1,-1],[0,-1,-1],[1,-1,-1],[-1,-1,0],[0,-1,0],[1,-1,0],[-1,-1,1],[0,-1,1],[1,-1,1]]},
+    F: {nrm:[0,0,1], rows:[[-1,1,1],[0,1,1],[1,1,1],[-1,0,1],[0,0,1],[1,0,1],[-1,-1,1],[0,-1,1],[1,-1,1]]},
+    R: {nrm:[1,0,0], rows:[[1,1,1],[1,1,0],[1,1,-1],[1,0,1],[1,0,0],[1,0,-1],[1,-1,1],[1,-1,0],[1,-1,-1]]},
+    L: {nrm:[-1,0,0], rows:[[-1,1,-1],[-1,1,0],[-1,1,1],[-1,0,-1],[-1,0,0],[-1,0,1],[-1,-1,-1],[-1,-1,0],[-1,-1,1]]},
+    B: {nrm:[0,0,-1], rows:[[1,1,-1],[0,1,-1],[-1,1,-1],[1,0,-1],[0,0,-1],[-1,0,-1],[1,-1,-1],[0,-1,-1],[-1,-1,-1]]}
+  };
+  const g = grids[faceName];
+  if(!g) return '';
+  let cells = '';
+  for(const pos of g.rows){
+    const col = state.get(keyOf(pos, g.nrm)) || '#e2e8f0';
+    cells += '<span class="fg-cell" style="background:'+(COLOR_HEX[col]||col)+'" title="'+col+'"></span>';
+  }
+  return '<div class="face-grid" role="img" aria-label="'+faceName+'面">' + cells + '</div>';
+}
+function faceCenter2D(face, viewMode){
+  // 2D centre of a face in the isometric drawing (viewBox 300x300).
+  const topView = (viewMode === 'top');
+  function tpl(p){
+    const x=p[0], y=p[1], z=p[2];
+    if(topView) return [150 + (x - z) * 37, 162 + (x + z) * 21 - y * 37];
+    return [150 + (x - z) * 37, 155 + (x + z) * 21 + y * 37];
+  }
+  const centres = {U:[0,2,0], D:[0,-2,0], F:[0,0,2], B:[0,0,-2], R:[2,0,0], L:[-2,0,0], M:[0,0,0], E:[0,0,0], S:[0,0,0]};
+  return tpl(centres[face] || [0,0,0]);
+}
+function renderMoveHint(state, viewMode, nextToken){
+  // Curved arrow following the next move. A representative sticker is picked
+  // whose trajectory can be drawn on the faces visible in this view:
+  // tier 1 = visible before and after (true centre-to-centre path),
+  // tier 2 = visible at one end (path projected onto that visible face,
+  //          e.g. the top row of F/R sliding during a U turn seen from below,
+  //          or the U stickers of an M slice seen from above).
+  if(!nextToken) return '';
+  let parsed;
+  try{ parsed = parseToken(nextToken); } catch(e){ return ''; }
+  const face = parsed.face;
+  const times = parsed.times;
+  const topView = (viewMode === 'top');
+  function proj(p){
+    const x=p[0], y=p[1], z=p[2];
+    if(topView) return [150 + (x - z) * 37, 162 + (x + z) * 21 - y * 37];
+    return [150 + (x - z) * 37, 155 + (x + z) * 21 + y * 37];
+  }
+  function rotatePoint(faceName, p, quarterTurns){
+    let r = p.slice();
+    const n = ((quarterTurns % 4) + 4) % 4;
+    for(let i=0;i<n;i++) r = rot1(faceName, r);
+    return r;
+  }
+  function centre(pos, nrm){ return proj([pos[0]+nrm[0], pos[1]+nrm[1], pos[2]+nrm[2]]); }
+  function isVisibleNormal(nrm){
+    if(topView) return (nrm[1]===1 && nrm[0]===0 && nrm[2]===0) || (nrm[2]===1 && nrm[0]===0 && nrm[1]===0) || (nrm[0]===1 && nrm[1]===0 && nrm[2]===0);
+    return (nrm[1]===-1 && nrm[0]===0 && nrm[2]===0) || (nrm[2]===1 && nrm[0]===0 && nrm[1]===0) || (nrm[0]===1 && nrm[1]===0 && nrm[2]===0);
+  }
+  function isFaceSticker(nrm){
+    if(face === 'R' || face === 'L') return Math.abs(nrm[0]) === 1 && nrm[1] === 0 && nrm[2] === 0;
+    if(face === 'U' || face === 'D') return Math.abs(nrm[1]) === 1 && nrm[0] === 0 && nrm[2] === 0;
+    if(face === 'F' || face === 'B') return Math.abs(nrm[2]) === 1 && nrm[0] === 0 && nrm[1] === 0;
+    return false;
+  }
+  let tier1Face = null, tier1Any = null, tier2 = null, fallback = null;
+  let bestTier2Dist = -1;
+  for(const [k] of state){
+    const bar = k.indexOf('|');
+    const pos = k.slice(0,bar).split(',').map(Number);
+    const nrm = k.slice(bar+1).split(',').map(Number);
+    if(!inLayer(face, pos)) continue;
+    const endPos = rotatePoint(face, pos, times);
+    const endNrm = rotatePoint(face, nrm, times);
+    const startVis = isVisibleNormal(nrm), endVis = isVisibleNormal(endNrm);
+    let ds, de, tier;
+    if(startVis && endVis){ ds = centre(pos, nrm); de = centre(endPos, endNrm); tier = 1; }
+    else if(startVis){ ds = centre(pos, nrm); de = centre(endPos, nrm); tier = 2; }
+    else if(endVis){ ds = centre(pos, endNrm); de = centre(endPos, endNrm); tier = 2; }
+    else { ds = centre(pos, nrm); de = centre(endPos, endNrm); tier = 3; }
+    const dist = Math.hypot(de[0]-ds[0], de[1]-ds[1]);
+    if(dist < 25) continue; // centre stickers rotate in place
+    const item = {start: ds, end: de, tier: tier, mid: null};
+    if(times === 2 && tier === 1){
+      const midPos = rotatePoint(face, pos, 1);
+      const midNrm = rotatePoint(face, nrm, 1);
+      item.mid = centre(midPos, midNrm);
+    }
+    if(tier === 1 && isFaceSticker(nrm) && !tier1Face) tier1Face = item;
+    else if(tier === 1 && !tier1Any) tier1Any = item;
+    if(tier === 2 && dist > bestTier2Dist){ tier2 = item; bestTier2Dist = dist; }
+    if(tier === 3 && !fallback) fallback = item;
+  }
+  const item = tier2 || tier1Face || tier1Any || fallback;
+  if(!item) return '';
+  function pointKey(q){ return q[0].toFixed(1)+','+q[1].toFixed(1); }
+  const start = item.start, end = item.end;
+  let mid = item.mid;
+  if(!mid){
+    const dx = end[0]-start[0], dy = end[1]-start[1];
+    const len = Math.max(1, Math.hypot(dx,dy));
+    const bow = (times === 3 ? -1 : 1) * 12;
+    mid = [start[0] + dx*0.5 - dy/len*bow, start[1] + dy*0.5 + dx/len*bow];
+  }
+  function moveToward(from, to, dist){
+    const dx = to[0]-from[0], dy = to[1]-from[1];
+    const len = Math.max(1, Math.hypot(dx,dy));
+    return [from[0] + dx/len*dist, from[1] + dy/len*dist];
+  }
+  const a = moveToward(start, mid, 10);
+  const b = moveToward(end, mid, 16);
+  const d = 'M'+pointKey(a)+' Q'+pointKey(mid)+' '+pointKey(b);
+  const tang = Math.atan2(end[1]-mid[1], end[0]-mid[0]);
+  const ah = 15;
+  const x1 = b[0] - ah*Math.cos(tang - 0.45), y1 = b[1] - ah*Math.sin(tang - 0.45);
+  const x2 = b[0] - ah*Math.cos(tang + 0.45), y2 = b[1] - ah*Math.sin(tang + 0.45);
+  const arrow = d + ' M'+x1.toFixed(1)+','+y1.toFixed(1)+' L'+pointKey(b)+' L'+x2.toFixed(1)+','+y2.toFixed(1);
+  return '<svg class="move-hint" viewBox="0 0 300 300" aria-hidden="true" focusable="false" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><path d="'+arrow+'" fill="none" stroke="#db2777" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 
 /* ================= Confetti ================= */
@@ -575,6 +789,7 @@ function burstConfetti(){
 /* ================= Practice player ================= */
 const FACE_BUTTONS = ['R',"R'",'U',"U'",'F',"F'",'L',"L'",'B',"B'",'D',"D'"];
 function initPlayer(el, config){
+  el._config = config;
   // config: {title, cases:[{id,label,scramble,solution,goal,note}], defaultCase}
   let caseIdx = 0;
   const solved = solvedState();
@@ -585,7 +800,8 @@ function initPlayer(el, config){
     '<div class="goal-line"></div>' +
     '<div class="case-row" role="group" aria-label="ケース選択"></div>' +
     '<p class="case-note muted" style="margin:.2rem 0"></p>' +
-    '<div class="cube-box"></div>' +
+    '<div class="view-note muted" style="text-align:center;font-weight:800"></div>' +
+    '<div class="cube-row"><div class="cube-box"></div><div class="net-box"></div></div>' +
     '<div class="tokens" aria-label="手順"></div>' +
     '<div class="status" role="status"></div>' +
     '<div class="controls">' +
@@ -607,6 +823,8 @@ function initPlayer(el, config){
   const goalLine = el.querySelector('.goal-line');
   const noteEl = el.querySelector('.case-note');
   const cubeBox = el.querySelector('.cube-box');
+  const netBox = el.querySelector('.net-box');
+  const viewNote = el.querySelector('.view-note');
   const tokBox = el.querySelector('.tokens');
   const statusEl = el.querySelector('.status');
   const faceBtns = el.querySelector('.face-btns');
@@ -649,7 +867,13 @@ function initPlayer(el, config){
     draw();
   }
   function draw(){
-    cubeBox.innerHTML = renderCubeSVG(state);
+    const vm = config.viewMode || 'below';
+    const toks0 = curCase().solution.split(/\s+/).filter(Boolean);
+    const nextTok = applied < toks0.length ? toks0[applied] : null;
+    cubeBox.innerHTML = '<div class="cube-wrap">' + renderCubeSVG(state, vm) + renderMoveHint(state, vm, nextTok) + '</div>';
+    viewNote.textContent = vm === 'top' ? '上から見ています（黄色の面が見えます）' : '下から見ています（白い面が見えます）';
+    const netFace = config.netFace || 'D';
+    netBox.innerHTML = '<div class="net-title">' + netFace + '面（平らに開いた図）</div>' + renderFaceGrid(state, netFace);
     const toks = curCase().solution.split(/\s+/).filter(Boolean);
     tokBox.innerHTML = '';
     toks.forEach((t, i) => {
@@ -667,7 +891,7 @@ function initPlayer(el, config){
   }
   function checkGoal(announce){
     if(goalMet(state, curCase().goal)){
-      if(!celebrated){ celebrated = true; setStatus('🎉 できた！このケースは完成です。', true); burstConfetti(); }
+      if(!celebrated){ celebrated = true; setStatus('🎉 できた！' + (config.goalText || ''), true); burstConfetti(); }
       return true;
     }
     if(announce) setStatus('まだ完成していません。手順を見ながら進めてみよう。');
@@ -744,6 +968,7 @@ function initPlayer(el, config){
     if(e.key === 'ArrowRight'){ e.preventDefault(); nextStep(); }
     else if(e.key === 'ArrowLeft'){ e.preventDefault(); backStep(); }
   });
+  el._selectCase = selectCase;
   selectCase(0);
 }
 
@@ -759,47 +984,52 @@ const UA_PERM = "R U' R U R U R U' R' U' R2";
 const UB_PERM = "R2 U R U R' U' R' U' R' U R'";
 const T_PERM = "R U R' U' R' F R2 U' R' U' R U R' F'";
 
+const FULL_CROSS_SCR = "R U2 F' B L2 D' R' F2 U B' L";
 initPlayer(document.getElementById('player-cross'), {
-  title: 'クロス練習',
-  goalText: '白い十字が下にできて、腕の色がセンターとそろうこと。下の面はなるべく回しません。',
+  title: 'クロス練習（下から見ています）',
+  viewMode: 'below',
+  netFace: 'D',
+  goalText: 'ゴールは「白い十字を作る」ことだけです。キューブ全体をそろえる必要はありません。D面の図で十字を確認してね。',
   cases: [
-    {id:'r2', label:'ケースA：右の白エッジ', scramble:'R2', solution:'R2', goal:'solve',
-     note:'白と赤のエッジが右上の面（UR）に、白が上を向いて見えます。R2（右を2回）で下に入ります。もう一度押すと元に戻ります。'},
-    {id:'b2', label:'ケースB：後ろの白エッジ', scramble:'B2', solution:'B2', goal:'solve',
-     note:'白と緑のエッジが後ろの上（UB）に来ています。B2（後ろを2回）で正しい場所に入ります。'},
-    {id:'p2', label:'上の段の白エッジ（左）', scramble:"F2 U F'", solution:"F U' F2", goal:'solve',
-     note:'白と青のエッジが上の段の左（UL）に、白が上を向いています。青センターは前の面です。手順は F U\' F2。U\' で前の上まで運んでから F2 で落とす動きに注目してみよう。'},
-    {id:'p3', label:'真ん中の段のエッジ', scramble:'F', solution:"F'", goal:'solve',
-     note:'白と青のエッジが真ん中の段（FL）にあり、白が左の面、青が前の面にいます。F\' で前の面を反時計まわりに回すと、下の正しい場所（青センターの下）に入ります。'},
-    {id:'p5', label:'下で場所がちがうエッジ', scramble:"F' D F", solution:"F' D' F", goal:'solve',
-     note:'白と緑のエッジが下の面にあるけれど、左の下にずれています（白は下を向いたまま）。正しい場所はうしろ（緑センター）の下です。手順 F\' D\' F の真ん中の D\' で正しい場所に運ばれることに注目してみよう。'},
-    {id:'challenge', label:'チャレンジ：4本のクロス', scramble:'F2 R2 B2 L2', solution:'L2 B2 R2 F2', goal:'solve',
-     note:'4本の白いエッジが上の段にばらばらにある状態から、全ての面を半回転してクロスを作ります。それぞれのエッジがどの面の下に入るか考えてから再生してみよう。'}
+    {id:'daisy-drop', label:'デイジーを落とす', scramble:'F2 R2 B2 L2', solution:'L2 B2 R2 F2', goal:'cross',
+     note:'上の面に白い花びら（デイジー）が4つあります。下の面にはまだ白い十字はありません。各サイドを半回転させると、デイジーがそのまま下に入って十字になります。'},
+    {id:'daisy-align', label:'色をそろえて落とす', scramble:'F2 R2 B2 L2 U', solution:"U' L2 B2 R2 F2", goal:'cross',
+     note:'デイジーはありますが、色の場所が1つずれています。最初の U\' で色をそろえてから半回転で落とします。'},
+    {id:'one-edge', label:'1本だけ落とす（左上の白）', scramble:'F2 U', solution:"U' F2", goal:'cross',
+     note:'白と青のエッジが上の段の左にあり、白が上を向いています。U\'で前の上へ運んで、F2で下に落とします。他の3本は下に正しい場所にある練習です。'},
+    {id:'d-align', label:'下でずれたエッジをそろえる', scramble:"F' D F", solution:"F' D' F", goal:'cross',
+     note:'下の面では白エッジの場所がずれています。F\' D\' F の真ん中の D\' で、正しいセンターの下へ運びます。'},
+    {id:'full-cross', label:'チャレンジ：スクランブルからクロス', scramble: FULL_CROSS_SCR, solution: invertAlg(FULL_CROSS_SCR), goal:'cross',
+     note:'ぐちゃぐちゃに崩れた状態から、手順を進めると白い十字が下にできます。自動再生で、崩れたキューブが十字になる様子を見てみよう。'}
   ]
 });
 initPlayer(document.getElementById('player-f2l'), {
-  title: 'F2L練習',
+  title: 'F2L練習（下から見ています）',
+  viewMode: 'below',
+  netFace: 'D',
   goalText: 'ペア（コーナー＋エッジ）が下2段のスロットにまっすぐ入ること。まず「白がどちらを向いているか」を見ます。',
   cases: [
     {id:'fr', label:'右前スロットのペア', scramble:"R' F R F'", solution:"F R' F' R", goal:'solve',
-     note:'右前スロットのペア（白・赤・青のコーナーと赤・青のエッジ）が上の面にあります。F R\' F\' R でペアがそのまま下に入ります。'},
+     note:'右前スロット（FR）のペアです。白・赤・青のコーナーが上の右前にあり、白が右を向いています。赤・青のエッジも上の段にあります。F R\' F\' R でペアがそのまま下に入ります。'},
     {id:'rur', label:'基本：R U R\'', scramble:"R U' R'", solution:"R U R'", goal:'solve',
-     note:'白・緑・赤のコーナーが右上にあり、緑・赤のエッジが上の段にあります。R U R\' は「出して・回して・戻す」基本の動きです。'},
+     note:'同じ右前ペアで、エッジが後ろ上の方にあります。R U R\' は「出して・回して・戻す」基本の動きです。'},
     {id:'rurp', label:'反対まわし：R U\' R\'', scramble:"R U R'", solution:"R U' R'", goal:'solve',
-     note:'上の段を反時計まわりに回すバージョンです。エッジの場所によって R U R\' か R U\' R\' を使い分けます。'},
+     note:'右前ペアですが、コーナーが左前で横を向いています。上の段を反時計まわりに回す R U\' R\' で入れます。'},
     {id:'urur', label:'先にU：U R U\' R\'', scramble:"R U R' U'", solution:"U R U' R'", goal:'solve',
-     note:'ペアがすぐには作れないときは、まず U で上の段を回して位置をそろえてから入れます。エッジの位置によって U・U\'・U2 を使い分けます。'}
+     note:'右前ペアの向きをそろえる練習です。先に U で上の段を回してから R U\' R\' と入れます。ペアが作れないときは、まず U・U\'・U2 で位置をそろえます。'}
   ]
 });
 initPlayer(document.getElementById('player-oll'), {
-  title: 'OLL練習',
+  title: 'OLL練習（上から見ています）',
+  viewMode: 'top',
+  netFace: 'U',
   goalText: '上の黄色エッジが十字になること。コーナーの黄色は数えません。エッジの形だけを見ます。',
   cases: [
-    {id:'dot', label:'ドット（中心だけ）', scramble: CROSS_ALG+' '+CROSS_ALG+' U '+CROSS_ALG, solution: CROSS_ALG+' U2 '+CROSS_ALG2, goal:'edges',
+    {id:'dot', label:'ドット（中心だけ）', scramble: CROSS_ALG+' '+CROSS_ALG+' U '+CROSS_ALG, solution: CROSS_ALG+' U2 '+CROSS_ALG2, goal:'oll',
      note:'黄色エッジが1つも上を向いていません（ドット）。黄色コーナーは1つだけ上を向いていますが、十字を作る手順はエッジの向きをそろえるものなので関係ありません。ドットは「1つ目の手順 → U2 → 2つ目の手順」で十字になります。2つ目は U と R の順番が少し違うので、トークンを1つずつ確認してみよう。'},
-    {id:'line', label:'ライン（横2つ）', scramble: CROSS_ALG+' '+CROSS_ALG, solution: CROSS_ALG, goal:'edges',
-     note:'黄色エッジが左右に2つそろったラインです。手順を1回行うと十字になります。ステッカーは2本隣り合っている形です。'},
-    {id:'l-shape', label:'L字（となり合わせ2本）', scramble: CROSS_ALG, solution: CROSS_ALG2, goal:'edges',
+    {id:'line', label:'ライン（横2つ）', scramble: CROSS_ALG+' '+CROSS_ALG, solution: CROSS_ALG, goal:'oll',
+     note:'黄色エッジが左右に2つそろったラインです。手順を1回行うと十字になります。黄色エッジは左右2本で、中心をはさんで一直線です。'},
+    {id:'l-shape', label:'L字（となり合わせ2本）', scramble: CROSS_ALG, solution: CROSS_ALG2, goal:'oll',
      note:'黄色エッジが2本となり合わせのL字です。2つ目の手順 F U R U\' R\' F\' を1回で十字になります。画面では、黄色エッジは上の面の左上（うしろと左）に見えます。そのままの向きで2つ目の手順を行うと十字になります。'},
     {id:'sune', label:'Sune（スーネ）', scramble: invertAlg(SUNE), solution: SUNE, goal:'oll',
      note:'黄色い十字はそろっていますが、コーナーの黄色がまだそろっていません。Sune を行うとそろいます。'},
@@ -808,7 +1038,9 @@ initPlayer(document.getElementById('player-oll'), {
   ]
 });
 initPlayer(document.getElementById('player-pll'), {
-  title: 'PLL練習',
+  title: 'PLL練習（上から見ています）',
+  viewMode: 'top',
+  netFace: 'U',
   goalText: '側面の色が全部そろうこと。手順の前にヘッドライト（同じ色が2つとなり合わせ）を探します。',
   cases: [
     {id:'edge-cycle', label:'エッジサイクル', scramble: BEGINNER_U, solution: invertAlg(BEGINNER_U), goal:'solve',
@@ -919,7 +1151,7 @@ const QUIZZES = {
     {q:'白いエッジを入れるとき、気をつけることは？', opts:['下の白い面をなるべく回さない','完成したエッジを何度も崩す','キューブを投げる'], a:0,
      ok:'そのとおり！すでにできたエッジを崩さないのがコツです。', ng:'惜しい！できあがったエッジを崩さないようにするのが大切です。'},
     {q:'白いエッジが下の面にあるのに場所がずれています。どうしますか？', opts:['D で回して正しいセンターの下へ運ぶ','そのままにする','上の面だけを見る'], a:0,
-     ok:'そのとおり！下の面を回して正しいセンターの下へ運びます。', ng:'惜しい！D で回して正しいセンターの下へ運ぶのが正解です。プレイヤーの「下で場所がちがう」で確認してみよう。'}
+     ok:'そのとおり！下の面を回して正しいセンターの下へ運びます。', ng:'惜しい！D で回して正しいセンターの下へ運ぶのが正解です。プレイヤーの「下でずれたエッジをそろえる」で確認してみよう。'}
   ],
   f2l: [
     {q:'F2Lの「ペア」とは、何と何のセットですか？', opts:['コーナーとエッジ','センターとセンター','エッジとエッジ'], a:0,
@@ -1019,6 +1251,47 @@ function initQuiz(stageId){
 }
 Object.keys(QUIZZES).forEach(initQuiz);
 
+/* ================= Pattern atlas (all patterns index) ================= */
+function buildAtlas(){
+  const wrap = document.getElementById('atlas-all');
+  if(!wrap) return;
+  const players = [
+    {elId:'player-cross', stageLabel:'STAGE 1 クロス', view:'cross', face:'D'},
+    {elId:'player-f2l', stageLabel:'STAGE 2 F2L', view:'f2l', face:'D'},
+    {elId:'player-oll', stageLabel:'STAGE 3 OLL', view:'oll', face:'U'},
+    {elId:'player-pll', stageLabel:'STAGE 4 PLL', view:'pll', face:'U'}
+  ];
+  wrap.innerHTML = '';
+  players.forEach(p => {
+    const el = document.getElementById(p.elId);
+    if(!el || !el._config) return;
+    const head = document.createElement('h3');
+    head.textContent = p.stageLabel + ' ／ ' + (p.face === 'D' ? '下の白い面（D）' : '上の黄色い面（U）');
+    wrap.appendChild(head);
+    const grid = document.createElement('div');
+    grid.className = 'atlas-grid';
+    el._config.cases.forEach((c, idx) => {
+      const startState = applyAlg(solvedState(), c.scramble);
+      const card = document.createElement('div');
+      card.className = 'atlas-card';
+      const toks = c.solution.split(/\s+/).filter(Boolean).join(' ');
+      card.innerHTML = '<h4>' + c.label + '</h4>' + renderFaceGrid(startState, p.face) + '<p><code class="alg-token">' + toks + '</code></p>';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn primary';
+      b.textContent = '練習する →';
+      b.addEventListener('click', () => {
+        showView(p.view);
+        if(el._selectCase) el._selectCase(idx);
+        window.scrollTo({top:0});
+      });
+      card.appendChild(b);
+      grid.appendChild(card);
+    });
+    wrap.appendChild(grid);
+  });
+}
+
 /* Restore completed-stage buttons */
 STAGES.forEach(s => {
   if(progress.done[s.id]){
@@ -1030,6 +1303,7 @@ STAGES.forEach(s => {
   }
 });
 renderHome();
+buildAtlas();
 </script>
 </body>
 </html>
