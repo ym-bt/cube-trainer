@@ -251,7 +251,7 @@ table.tbl th{background:#fef9c3}
       <li><b>エッジの色とセンターの色を合わせる。</b>たとえば「白と赤のエッジ」は、赤いセンターの列に入れます。白い十字の腕がセンターと色が合っていれば正解です。</li>
       <li><b>下の面をなるべく回さない。</b>すでに正しく入った白エッジを崩してしまうと大変です。上の面（黄色側）を回して、エッジを下に「落とす」イメージで入れます。</li>
     </ol>
-    <div class="callout bluebox"><b>図のかわりにキューブで確認：</b>下のプレイヤーで「R2」「B2」「白が横向き」「真ん中の段」「向きが反対」「チャレンジ」のケースを試してみてください。白が上の面に見えたらその面を2回回し、横を向いていたらUで向きを変えてから落とし、真ん中の段なら横の面を回し、向きが反対なら一度どかして入れなおします。</div>
+    <div class="callout bluebox"><b>図のかわりにキューブで確認：</b>下のプレイヤーで「R2」「B2」「上の段の白エッジ」「真ん中の段」「下で場所がちがう」「チャレンジ」のケースを試してみてください。白が上の面に見えたらその面を2回回して落とし、真ん中の段なら横の面を回し、下で場所がずれていたら D で正しいセンターの下へ運びます。</div>
   </div>
 
   <div class="player" id="player-cross" tabindex="0" aria-label="クロスの練習キューブ。左右矢印キーで1手ずつ進めます。"></div>
@@ -327,10 +327,10 @@ table.tbl th{background:#fef9c3}
     <div class="pattern-row">
       <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i></div>ドット（中心だけ）<br><span class="muted">2種類の手順＋U2</span></div>
       <div><div class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div>ライン（横2つ・一直線）<br><span class="muted">1回で十字</span></div>
-      <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i><i></i></div>L字（となり合わせ2本）<br><span class="muted">1回で十字</span></div>
+      <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i></div>L字（となり合わせ2本）<br><span class="muted">2つ目の手順1回</span></div>
       <div><div class="mini-grid" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i><i></i></div>十字（完成）</div>
     </div>
-    <div class="callout"><b>プレイヤーで試そう：</b>「ドット」「ライン」「L字」「Sune」「Anti-Sune」のケースを切り替えられます。ドットは、1つ目の手順 <code class="alg-token">F</code><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code><code class="alg-token">F'</code> のあとに U2（上を180度）をはさみ、2つ目の手順 <code class="alg-token">F</code><code class="alg-token">U</code><code class="alg-token">R</code><code class="alg-token">U'</code><code class="alg-token">R'</code><code class="alg-token">F'</code> を行うと十字になります。ラインとL字は、1つ目の手順を1回で十字になります（一直線は線が横になるように持ちます）。Sune 系は、十字がそろった状態からコーナーの黄色をそろえる手順です。黄色コーナーが2つや0つのときは、Suneを最大2回行うとそろいます。</div>
+    <div class="callout"><b>プレイヤーで試そう：</b>「ドット」「ライン」「L字」「Sune」「Anti-Sune」のケースを切り替えられます。ドットは、1つ目の手順 <code class="alg-token">F</code><code class="alg-token">R</code><code class="alg-token">U</code><code class="alg-token">R'</code><code class="alg-token">U'</code><code class="alg-token">F'</code> のあとに U2（上を180度）をはさみ、2つ目の手順 <code class="alg-token">F</code><code class="alg-token">U</code><code class="alg-token">R</code><code class="alg-token">U'</code><code class="alg-token">R'</code><code class="alg-token">F'</code> を行うと十字になります。ラインは1つ目の手順、L字は2つ目の手順を1回で十字になります（一直線は線が横になるように持ちます）。Sune 系は、十字がそろった状態からコーナーの黄色をそろえる手順です。黄色コーナーが2つや0つのときは、Suneを最大2回行うとそろいます。</div>
     <p>本当のOLLには57種類のパターンがありますが、この教材では「十字を作る手順」と「Suneでコーナーをそろえる手順」の2つを中心に覚えます。この2つを組み合わせると、上の面を黄色にできます。</p>
   </div>
 
@@ -729,12 +729,12 @@ initPlayer(document.getElementById('player-cross'), {
      note:'白と赤のエッジが右上の面（UR）に、白が上を向いて見えます。R2（右を2回）で下に入ります。もう一度押すと元に戻ります。'},
     {id:'b2', label:'ケースB：後ろの白エッジ', scramble:'B2', solution:'B2', goal:'solve',
      note:'白と緑のエッジが後ろの上（UB）に来ています。B2（後ろを2回）で正しい場所に入ります。'},
-    {id:'p2', label:'白が横向きのエッジ', scramble:"F2 U F'", solution:"F U' F2", goal:'solve',
-     note:'白と緑のエッジは左の段（DL）の正しい場所にあるのに、白が左を向いていて横向きです。まず F で前の面を回してエッジを上の段に出し、U\' で上の段を回して向きを変えてから、F2 で下に落とすと白が下を向いて入ります。このまま F2 で落とすと白が横のまま入ってしまいます。'},
+    {id:'p2', label:'上の段の白エッジ（左）', scramble:"F2 U F'", solution:"F U' F2", goal:'solve',
+     note:'白と青のエッジが上の段の左（UL）に、白が上を向いています。青センターは前の面です。手順は F U\' F2。U\' で前の上まで運んでから F2 で落とす動きに注目してみよう。'},
     {id:'p3', label:'真ん中の段のエッジ', scramble:'F', solution:"F'", goal:'solve',
-     note:'白と緑のエッジが真ん中の段にあります。白が左の面、緑が前の面にいます。F\' で前の面を反時計まわりに回すと、そのまま下の正しい場所に入ります。'},
-    {id:'p5', label:'向きが反対のエッジ', scramble:"F' D F", solution:"F' D' F", goal:'solve',
-     note:'白と緑のエッジが正しい場所にあるのに、白が横を向いています（反転）。F\' で一旦どかして、D\' で下の面を回して、F で戻すと白が下を向いて入ります。'},
+     note:'白と青のエッジが真ん中の段（FL）にあり、白が左の面、青が前の面にいます。F\' で前の面を反時計まわりに回すと、下の正しい場所（青センターの下）に入ります。'},
+    {id:'p5', label:'下で場所がちがうエッジ', scramble:"F' D F", solution:"F' D' F", goal:'solve',
+     note:'白と緑のエッジが下の面にあるけれど、左の下にずれています（白は下を向いたまま）。正しい場所はうしろ（緑センター）の下です。手順 F\' D\' F の真ん中の D\' で正しい場所に運ばれることに注目してみよう。'},
     {id:'challenge', label:'チャレンジ：4本のクロス', scramble:'F2 R2 B2 L2', solution:'L2 B2 R2 F2', goal:'solve',
      note:'4本の白いエッジが上の段にばらばらにある状態から、全ての面を半回転してクロスを作ります。それぞれのエッジがどの面の下に入るか考えてから再生してみよう。'}
   ]
@@ -759,8 +759,8 @@ initPlayer(document.getElementById('player-oll'), {
      note:'黄色エッジが1つも上を向いていません（ドット）。黄色コーナーは1つだけ上を向いていますが、十字を作る手順はエッジの向きをそろえるものなので関係ありません。ドットは「1つ目の手順 → U2 → 2つ目の手順」で十字になります。2つ目は U と R の順番が少し違うので、トークンを1つずつ確認してみよう。'},
     {id:'line', label:'ライン（横2つ）', scramble: CROSS_ALG+' '+CROSS_ALG, solution: CROSS_ALG, goal:'edges',
      note:'黄色エッジが左右に2つそろったラインです。手順を1回行うと十字になります。ステッカーは2本隣り合っている形です。'},
-    {id:'l-shape', label:'L字（となり合わせ2本）', scramble: CROSS_ALG2, solution: CROSS_ALG, goal:'edges',
-     note:'黄色エッジが2本となり合わせのL字です。1つ目の手順 F R U R\' U\' F\' を1回で十字になります。L字が左上（9時と12時）にくる向きで試してみよう。'},
+    {id:'l-shape', label:'L字（となり合わせ2本）', scramble: CROSS_ALG, solution: CROSS_ALG2, goal:'edges',
+     note:'黄色エッジが2本となり合わせのL字です。2つ目の手順 F U R U\' R\' F\' を1回で十字になります。画面では、黄色エッジは上の面の左上（うしろと左）に見えます。そのままの向きで2つ目の手順を行うと十字になります。'},
     {id:'sune', label:'Sune（スーネ）', scramble: invertAlg(SUNE), solution: SUNE, goal:'oll',
      note:'黄色い十字はそろっていますが、コーナーの黄色がまだそろっていません。Sune を行うとそろいます。'},
     {id:'antisune', label:'Anti-Sune', scramble: invertAlg(ANTISUNE), solution: ANTISUNE, goal:'oll',
@@ -877,8 +877,8 @@ const QUIZZES = {
      ok:'正解！「白＋赤」のエッジなら赤いセンターの列に入れます。', ng:'ううん、色の合わせ方を思い出してみよう。「色とセンターを合わせる」が答えです。'},
     {q:'白いエッジを入れるとき、気をつけることは？', opts:['下の白い面をなるべく回さない','完成したエッジを何度も崩す','キューブを投げる'], a:0,
      ok:'そのとおり！すでにできたエッジを崩さないのがコツです。', ng:'惜しい！できあがったエッジを崩さないようにするのが大切です。'},
-    {q:'白いエッジが正しい場所にあるのに白が横を向いている（反転）。どう直しますか？', opts:["F' D' F で一度どかして入れなおす",'そのままにする','D2 で回す'], a:0,
-     ok:'そのとおり！一度どかして下の面を回してから戻すと向きが直ります。', ng:'惜しい！一度どかして入れなおすのが正解です。プレイヤーの「向きが反対のエッジ」で確認してみよう。'}
+    {q:'白いエッジが下の面にあるのに場所がずれています。どうしますか？', opts:['D で回して正しいセンターの下へ運ぶ','そのままにする','上の面だけを見る'], a:0,
+     ok:'そのとおり！下の面を回して正しいセンターの下へ運びます。', ng:'惜しい！D で回して正しいセンターの下へ運ぶのが正解です。プレイヤーの「下で場所がちがう」で確認してみよう。'}
   ],
   f2l: [
     {q:'F2Lの「ペア」とは、何と何のセットですか？', opts:['コーナーとエッジ','センターとセンター','エッジとエッジ'], a:0,
